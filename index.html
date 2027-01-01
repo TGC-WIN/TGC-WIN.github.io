@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TGC Tiện Ích — Công cụ đời sống miễn phí cho người Việt</title>
-  <meta name="description" content="TGC Tiện Ích: Tính tiền điện 5 bậc EVN mới nhất, Sổ thu chi & ghi nợ lưu trên điện thoại, Tính vay trả góp & lãi tiết kiệm, Tạo mã QR ngân hàng VietQR miễn phí." />
+  <title>TGC Tiện Ích — Ôn nhanh Bình dân học vụ số & Công cụ đời sống miễn phí</title>
+  <meta name="description" content="TGC Tiện Ích: Ôn nhanh Bình dân học vụ số cho Cán bộ, Công chức, Viên chức; Tính tiền điện 5 bậc EVN mới nhất; Sổ thu chi & ghi nợ; Tính vay trả góp & lãi tiết kiệm; Tạo mã QR ngân hàng VietQR miễn phí." />
   <style>
     :root {
       --bg: #f1f5f9;
@@ -172,19 +172,355 @@
       box-shadow: 0 6px 14px rgba(2, 132, 199, 0.28);
     }
 
+    .tab-featured {
+      grid-column: 1 / -1;
+      background: #fff7ed;
+      border-color: #fdba74;
+      color: #9a3412;
+    }
+
+    .tab-featured:hover {
+      background: #ffedd5;
+      color: #7c2d12;
+    }
+
+    .tab-featured.active {
+      background: linear-gradient(135deg, #0369a1 0%, #0284c7 100%);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .hot-pill {
+      display: inline-block;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 0.66rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      background: #ef4444;
+      color: #fff;
+      vertical-align: middle;
+      margin-left: 3px;
+    }
+
     @media (min-width: 640px) {
       .tabs {
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(5, 1fr);
+      }
+      .tab-featured {
+        grid-column: auto;
       }
       .tab-btn {
-        font-size: 0.92rem;
+        font-size: 0.86rem;
         flex-direction: column;
         gap: 4px;
-        padding: 12px 8px;
+        padding: 11px 6px;
       }
       .tab-btn .t-ico {
         font-size: 1.25rem;
       }
+    }
+
+    /* Digital Literacy Quiz & Study Styles */
+    .mode-switch.three {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .mode-switch.three .mode-btn {
+      font-size: 0.84rem;
+      padding: 10px 6px;
+      line-height: 1.3;
+    }
+
+    .quiz-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .quiz-score-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .q-status {
+      padding: 10px 12px;
+      border-radius: 12px;
+      text-align: center;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+    }
+
+    .q-status .label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .q-status .val {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .q-status.pass {
+      background: var(--green-soft);
+      border-color: #6ee7b7;
+    }
+
+    .q-status.pass .val {
+      color: #065f46;
+    }
+
+    .q-status.warn {
+      background: var(--amber-soft);
+      border-color: #fcd34d;
+    }
+
+    .q-status.warn .val {
+      color: #92400e;
+    }
+
+    .quiz-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .q-card {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+    }
+
+    .q-card.correct {
+      border-color: #6ee7b7;
+      background: #f0fdf4;
+    }
+
+    .q-card.wrong {
+      border-color: #fca5a5;
+      background: #fef2f2;
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .q-cat {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .q-text {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 11px;
+      line-height: 1.48;
+    }
+
+    .q-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .q-opt {
+      width: 100%;
+      text-align: left;
+      padding: 11px 13px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+      line-height: 1.45;
+      cursor: pointer;
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      transition: all 0.14s ease;
+    }
+
+    .q-opt:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #f0f9ff;
+    }
+
+    .q-opt:disabled {
+      cursor: default;
+    }
+
+    .q-opt-letter {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: #e2e8f0;
+      color: #1e293b;
+      font-size: 0.82rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      margin-top: 1px;
+    }
+
+    .q-opt.is-correct {
+      background: var(--green-soft);
+      border-color: var(--green);
+      color: #064e3b;
+    }
+
+    .q-opt.is-correct .q-opt-letter {
+      background: var(--green);
+      color: #fff;
+    }
+
+    .q-opt.is-wrong {
+      background: var(--red-soft);
+      border-color: var(--red);
+      color: #7f1d1d;
+    }
+
+    .q-opt.is-wrong .q-opt-letter {
+      background: var(--red);
+      color: #fff;
+    }
+
+    .q-explain {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 11px;
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      font-size: 0.9rem;
+      color: #78350f;
+      line-height: 1.5;
+    }
+
+    .dict-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 580px) {
+      .dict-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .dict-item {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+    }
+
+    .dict-term {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .dict-def {
+      font-size: 0.91rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .dict-tip {
+      font-size: 0.83rem;
+      color: #92400e;
+      background: #fffbeb;
+      border-radius: 8px;
+      padding: 6px 9px;
+      border: 1px solid #fde68a;
+    }
+
+    .tip-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin: 10px 0 18px;
+    }
+
+    .tip-box {
+      display: flex;
+      gap: 11px;
+      align-items: flex-start;
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 13px;
+      padding: 12px 13px;
+      font-size: 0.93rem;
+    }
+
+    .tip-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: var(--primary);
+      color: #fff;
+      font-weight: 900;
+      display: grid;
+      place-items: center;
+      font-size: 0.9rem;
+    }
+
+    .prompt-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 11px;
+    }
+
+    .prompt-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .prompt-head strong {
+      font-size: 0.97rem;
+      color: var(--text);
+    }
+
+    .prompt-text {
+      background: #fff;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 11px 12px;
+      font-size: 0.9rem;
+      color: #1e293b;
+      white-space: pre-wrap;
+      line-height: 1.5;
     }
 
     /* Cards */
@@ -823,7 +1159,11 @@
   <main class="container">
     <div class="tabs-wrap">
       <nav class="tabs" aria-label="Chọn công cụ tiện ích">
-        <button class="tab-btn active" type="button" data-tab="tien-dien">
+        <button class="tab-btn tab-featured active" type="button" data-tab="hoc-vu-so">
+          <span class="t-ico">📘</span>
+          <span>Bình dân học vụ số <small class="hot-pill">HOT</small></span>
+        </button>
+        <button class="tab-btn" type="button" data-tab="tien-dien">
           <span class="t-ico">⚡</span>
           <span>Tính tiền điện</span>
         </button>
@@ -842,8 +1182,100 @@
       </nav>
     </div>
 
+    <!-- TAB 0: ÔN NHANH BÌNH DÂN HỌC VỤ SỐ -->
+    <section class="panel active" id="panel-hoc-vu-so">
+      <div class="card">
+        <h2 class="card-title">📘 Ôn Nhanh Bình Dân Học Vụ Số</h2>
+        <p class="card-sub">Dành cho <strong>Cán bộ, Công chức, Viên chức, Giáo viên</strong> ôn thi nhanh trên cổng <a href="https://cbcc.binhdanhocvuso.gov.vn" target="_blank" rel="noopener" style="color:var(--primary-dark); font-weight:700;">cbcc.binhdanhocvuso.gov.vn</a> — hiểu bản chất qua <strong>Từ Khóa Vàng</strong>, không sợ đảo đề!</p>
+
+        <div class="mode-switch three">
+          <button type="button" class="mode-btn active" data-hvs-mode="quiz">📝 Luyện trắc nghiệm</button>
+          <button type="button" class="mode-btn" data-hvs-mode="dict">📖 Từ điển bình dân</button>
+          <button type="button" class="mode-btn" data-hvs-mode="tips">⚡ Mẹo &amp; Lệnh AI</button>
+        </div>
+
+        <!-- Sub-view 1: Luyện trắc nghiệm -->
+        <div id="hvs-view-quiz">
+          <div class="quiz-top">
+            <div class="filter-group" id="quizFilterGroup">
+              <button type="button" class="chip active" data-qcat="all">Tất cả (15 câu)</button>
+              <button type="button" class="chip" data-qcat="cds">Chuyển đổi số &amp; VNeID</button>
+              <button type="button" class="chip" data-qcat="ai">AI công vụ</button>
+              <button type="button" class="chip" data-qcat="attt">An toàn thông tin</button>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="btnShuffleQuiz">🔄 Đảo đề &amp; Làm lại</button>
+          </div>
+
+          <div class="quiz-score-bar">
+            <div class="q-status">
+              <div class="label">Đã trả lời</div>
+              <div class="val" id="qAnswered">0/15</div>
+            </div>
+            <div class="q-status" id="qScoreBox">
+              <div class="label">Điểm quy đổi</div>
+              <div class="val" id="qScore">0/100</div>
+            </div>
+            <div class="q-status" id="qStateBox">
+              <div class="label">Mục tiêu đạt</div>
+              <div class="val" id="qState">≥ 80 điểm</div>
+            </div>
+          </div>
+
+          <div class="quiz-list" id="quizList"></div>
+        </div>
+
+        <!-- Sub-view 2: Từ điển bình dân -->
+        <div id="hvs-view-dict" class="hidden">
+          <div class="field">
+            <label for="dictSearch">Tìm nhanh thuật ngữ khó hiểu (chỉ 5 giây là rõ)</label>
+            <input type="text" id="dictSearch" placeholder="VD: GenAI, Prompt, Phishing, 2FA, VNeID, Chữ ký số..." />
+          </div>
+          <div class="dict-grid" id="dictGrid"></div>
+        </div>
+
+        <!-- Sub-view 3: Mẹo học nhanh & Câu lệnh AI -->
+        <div id="hvs-view-tips" class="hidden">
+          <h3 style="font-size:1.05rem; margin-bottom:6px; color:#0c4a6e;">🎯 4 lưu ý vàng để học 1 lần là xong, không mất tiến độ</h3>
+          <div class="tip-list">
+            <div class="tip-box">
+              <div class="tip-num">1</div>
+              <div><strong>Chỉ đăng nhập duy nhất bằng VNeID</strong> xuyên suốt quá trình học trên <strong>cbcc.binhdanhocvuso.gov.vn</strong>. Không đổi sang tài khoản khác giữa chừng để tránh mất kết quả đã học.</div>
+            </div>
+            <div class="tip-box">
+              <div class="tip-num">2</div>
+              <div><strong>Chọn đúng “Phân luồng vị trí công tác”</strong> ngay bước kê khai đầu tiên (cán bộ quản lý, chuyên viên hành chính, giáo viên...) để hệ thống giao đúng bài ngắn gọn theo ngạch.</div>
+            </div>
+            <div class="tip-box">
+              <div class="tip-num">3</div>
+              <div><strong>Mẹo vượt câu hỏi bật lên giữa video:</strong> Câu hỏi thường hỏi ngay nội dung trên tiêu đề slide vừa chiếu trước đó 1–2 phút. Chỉ cần để ý ý chính trên màn hình là chọn đúng ngay.</div>
+            </div>
+            <div class="tip-box">
+              <div class="tip-num">4</div>
+              <div><strong>Mẹo đạt ≥ 80/100 điểm bài thi cuối khóa:</strong> Hệ thống tự động đảo thứ tự câu hỏi và đáp án A-B-C-D. Hãy nhớ <strong>từ khóa bản chất</strong> ở mục <em>Luyện trắc nghiệm</em> thay vì học vẹt chữ cái đáp án!</div>
+            </div>
+          </div>
+
+          <div class="alert alert-red" style="margin-bottom:16px;">
+            🚫 <strong>NGUYÊN TẮC BẢO MẬT SỐ 1:</strong> Trước khi dán bất kỳ đoạn văn bản nào vào ChatGPT / Gemini, hãy <strong>xóa hết tên riêng, số CCCD, SĐT, thông tin mật hoặc nội dung nội bộ chưa công khai!</strong>
+          </div>
+
+          <h3 style="font-size:1.05rem; margin-bottom:10px; color:#0c4a6e;">⚡ 4 mẫu câu lệnh (Prompt) AI dùng ngay cho công việc hành chính</h3>
+          <div id="promptList"></div>
+        </div>
+      </div>
+
+      <div class="aff-card">
+        <div class="aff-head">
+          <h3>🛒 Đồ dùng giúp xem bài giảng &amp; làm việc văn phòng thoải mái</h3>
+          <span class="aff-tag">Gợi ý trên Shopee</span>
+        </div>
+        <div class="aff-grid" id="aff-hoc-vu-so"></div>
+        <p class="aff-note">* Các liên kết gợi ý có thể mang lại khoản hoa hồng nhỏ giúp TGC duy trì công cụ miễn phí cho bà con.</p>
+      </div>
+    </section>
+
     <!-- TAB 1: TÍNH TIỀN ĐIỆN -->
-    <section class="panel active" id="panel-tien-dien">
+    <section class="panel" id="panel-tien-dien">
       <div class="card">
         <h2 class="card-title">⚡ Tính Tiền Điện Sinh Hoạt 5 Bậc EVN</h2>
         <p class="card-sub">Áp dụng biểu giá 5 bậc mới nhất theo <strong>Quyết định 2892/QĐ-BCT</strong> (hiệu lực 01/11/2026) và so sánh giá điện phòng trọ.</p>
@@ -1135,6 +1567,26 @@
     // CẤU HÌNH LINK SHOPEE AFFILIATE (THAY BẰNG LINK s.shopee.vn/... CỦA BẠN)
     // =========================================================================
     const AFFILIATE_ITEMS = {
+      "hoc-vu-so": [
+        {
+          icon: "📱",
+          name: "Giá đỡ điện thoại / máy tính bảng để bàn",
+          desc: "Kê máy ngang tầm mắt xem bài giảng đỡ mỏi cổ, rảnh tay ghi chép.",
+          url: "https://shopee.vn/search?keyword=gi%C3%A1%20%C4%91%E1%BB%A1%20%C4%91i%E1%BB%87n%20tho%E1%BA%A1i%20m%C3%A1y%20t%C3%ADnh%20b%E1%BA%A3ng%20%C4%91%E1%BB%83%20b%C3%A0n"
+        },
+        {
+          icon: "🎧",
+          name: "Tai nghe học trực tuyến âm thanh rõ nét",
+          desc: "Nghe bài giảng ngay tại phòng làm việc không làm phiền đồng nghiệp.",
+          url: "https://shopee.vn/search?keyword=tai%20nghe%20h%E1%BB%8Dc%20tr%E1%BB%B1c%20tuy%E1%BA%BFn%20c%C3%B3%20mic"
+        },
+        {
+          icon: "🖱️",
+          name: "Chuột không dây Silent bấm êm không ồn",
+          desc: "Thao tác máy tính văn phòng mượt mà, yên tĩnh tuyệt đối.",
+          url: "https://shopee.vn/search?keyword=chu%E1%BB%99t%20kh%C3%B4ng%20d%C3%A2y%20silent%20ch%E1%BB%91ng%20%E1%BB%93n"
+        }
+      ],
       "tien-dien": [
         {
           icon: "🔌",
@@ -1259,10 +1711,10 @@
     // =========================================================================
     const tabBtns = document.querySelectorAll(".tab-btn");
     const panels = document.querySelectorAll(".panel");
-    const VALID_TABS = ["tien-dien", "thu-chi", "lai-suat", "vietqr"];
+    const VALID_TABS = ["hoc-vu-so", "tien-dien", "thu-chi", "lai-suat", "vietqr"];
 
     function switchTab(tabId, updateHash = true) {
-      if (!VALID_TABS.includes(tabId)) tabId = "tien-dien";
+      if (!VALID_TABS.includes(tabId)) tabId = "hoc-vu-so";
       tabBtns.forEach((b) => b.classList.toggle("active", b.dataset.tab === tabId));
       panels.forEach((p) => p.classList.toggle("active", p.id === "panel-" + tabId));
       if (updateHash && location.hash !== "#" + tabId) {
@@ -1787,9 +2239,464 @@
     });
 
     // =========================================================================
+    // CÔNG CỤ 0: ÔN NHANH BÌNH DÂN HỌC VỤ SỐ (CBCC)
+    // =========================================================================
+    const HVS_QUIZ_BANK = [
+      {
+        id: 1,
+        cat: "cds",
+        catName: "Chuyển đổi số & VNeID",
+        q: "Sự khác nhau cốt lõi giữa “Số hóa” và “Chuyển đổi số” là gì?",
+        opts: [
+          "Chuyển đổi số thay đổi toàn diện quy trình, phương thức làm việc dựa trên dữ liệu số và lấy người dân làm trung tâm.",
+          "Hai khái niệm hoàn toàn giống nhau, chỉ khác cách gọi theo từng địa phương.",
+          "Chuyển đổi số chỉ là việc quét (scan) giấy tờ sang file PDF rồi lưu vào máy tính.",
+          "Chuyển đổi số chỉ cần mua thật nhiều máy tính và máy in mới cho cơ quan."
+        ],
+        correct: 0,
+        tip: "Số hóa = chuyển giấy sang file. Chuyển đổi số = thay đổi TOÀN DIỆN quy trình làm việc dựa trên dữ liệu số."
+      },
+      {
+        id: 2,
+        cat: "ai",
+        catName: "AI công vụ",
+        q: "Nguyên tắc bảo mật bắt buộc khi cán bộ, công chức dùng công cụ AI công cộng (như ChatGPT, Gemini) là gì?",
+        opts: [
+          "Tuyệt đối không tải văn bản mật, tài liệu nội bộ chưa công khai hoặc dữ liệu cá nhân công dân lên AI công cộng.",
+          "Có thể tải toàn bộ hồ sơ công dân lên miễn là chọn chế độ ẩn danh trên trình duyệt.",
+          "Chỉ cần đổi tên file thành chữ viết tắt là được phép đưa tài liệu mật vào AI.",
+          "Chỉ cấm đưa file ảnh, còn văn bản Word hay PDF nội bộ thì tải lên thoải mái."
+        ],
+        correct: 0,
+        tip: "Từ khóa vàng: KHÔNG ĐƯA văn bản mật, nội bộ chưa công khai, dữ liệu cá nhân (CCCD, SĐT) lên AI công cộng."
+      },
+      {
+        id: 3,
+        cat: "ai",
+        catName: "AI công vụ",
+        q: "Hiện tượng “Ảo giác AI” (AI Hallucination) nghĩa là gì và cán bộ phải xử lý ra sao?",
+        opts: [
+          "AI có thể tự tạo ra thông tin sai lệch nhưng nghe rất thuyết phục; con người bắt buộc phải kiểm chứng lại và chịu trách nhiệm cuối cùng.",
+          "AI luôn trích dẫn chính xác 100% văn bản pháp luật Việt Nam nên không cần kiểm tra.",
+          "AI bị hỏng màn hình máy tính khi người dùng hỏi quá nhiều câu.",
+          "Nếu AI viết sai thì người sử dụng không phải chịu trách nhiệm về văn bản đã ban hành."
+        ],
+        correct: 0,
+        tip: "Gặp câu hỏi về kết quả AI viết ra → luôn chọn ý: CON NGƯỜI PHẢI KIỂM CHỨNG & CHỊU TRÁCH NHIỆM."
+      },
+      {
+        id: 4,
+        cat: "ai",
+        catName: "AI công vụ",
+        q: "Để câu lệnh (Prompt) giao việc cho AI đạt kết quả sát ý nhất, nên viết theo cấu trúc nào?",
+        opts: [
+          "Nêu rõ Vai trò + Bối cảnh + Nhiệm vụ cụ thể + Định dạng kết quả mong muốn.",
+          "Viết càng ngắn càng tốt, chỉ cần gõ 1–2 từ khóa không dấu.",
+          "Lặp lại một câu hỏi giống hệt nhau nhiều lần liên tiếp.",
+          "Gửi cả tệp dữ liệu thô chưa lọc mà không cần giải thích mục tiêu."
+        ],
+        correct: 0,
+        tip: "Công thức Prompt chuẩn: VAI TRÒ + BỐI CẢNH + NHIỆM VỤ + ĐỊNH DẠNG (bảng, gạch đầu dòng, số chữ...)."
+      },
+      {
+        id: 5,
+        cat: "attt",
+        catName: "An toàn thông tin",
+        q: "Khi nhận được email/tin nhắn có đường link lạ tự xưng là cấp trên, ngân hàng hoặc cơ quan thuế yêu cầu cập nhật thông tin khẩn cấp (Phishing), bạn cần làm gì?",
+        opts: [
+          "Không bấm vào link lạ; kiểm tra và xác minh lại thông tin qua kênh liên lạc chính thức.",
+          "Bấm ngay vào link để xem nội dung rồi mới quyết định có nhập mật khẩu hay không.",
+          "Chuyển tiếp đường link đó vào nhóm Zalo cơ quan để hỏi mọi người cùng bấm thử.",
+          "Gửi ảnh chụp căn cước công dân để bên gửi xác nhận giúp."
+        ],
+        correct: 0,
+        tip: "Gặp dấu hiệu lừa đảo/link lạ → KHÔNG BẤM + XÁC MINH QUA KÊNH CHÍNH THỨC."
+      },
+      {
+        id: 6,
+        cat: "attt",
+        catName: "An toàn thông tin",
+        q: "Xác thực đa yếu tố (2FA / MFA) giúp bảo vệ tài khoản bằng cách nào?",
+        opts: [
+          "Bảo vệ tài khoản bằng từ 2 lớp xác thực trở lên (ví dụ: mật khẩu kết hợp mã OTP, sinh trắc học hoặc VNeID).",
+          "Tự động lưu mật khẩu trên tất cả máy tính công cộng để đỡ phải nhớ.",
+          "Cho phép đăng nhập không cần mật khẩu từ bất kỳ thiết bị lạ nào.",
+          "Chỉ dùng để đổi hình nền và màu sắc giao diện ứng dụng."
+        ],
+        correct: 0,
+        tip: "2FA / MFA = khóa 2 lớp (Biết mật khẩu + Có mã OTP/điện thoại/vân tay)."
+      },
+      {
+        id: 7,
+        cat: "attt",
+        catName: "An toàn thông tin",
+        q: "Cách đặt mật khẩu nào dưới đây là mạnh và an toàn nhất cho tài khoản công vụ?",
+        opts: [
+          "Đủ độ dài tối thiểu 8–12 ký tự, gồm chữ HOA, chữ thường, chữ số và ký tự đặc biệt; không chứa ngày sinh, tên riêng.",
+          "Dùng số điện thoại cá nhân hoặc ngày tháng năm sinh để dễ nhớ.",
+          "Dùng chung một mật khẩu đơn giản như “12345678” cho mọi tài khoản.",
+          "Ghi mật khẩu ra giấy nhớ dán ngay cạnh màn hình máy tính cơ quan."
+        ],
+        correct: 0,
+        tip: "Mật khẩu mạnh: DÀI (≥ 8–12 ký tự) + ĐỦ LOẠI (HOA, thường, số, ký tự đặc biệt) + KHÔNG DÙNG thông tin cá nhân."
+      },
+      {
+        id: 8,
+        cat: "attt",
+        catName: "An toàn thông tin",
+        q: "Nếu bất ngờ nhận cuộc gọi video (nghi ngờ giả mạo Deepfake) giống hệt người quen hoặc lãnh đạo nhờ chuyển khoản gấp, bạn nên làm gì?",
+        opts: [
+          "Bình tĩnh ngắt cuộc gọi và gọi điện thoại trực tiếp vào số di động chính chủ đã lưu để xác nhận.",
+          "Tin tưởng chuyển tiền ngay vì thấy đúng khuôn mặt và giọng nói trên màn hình.",
+          "Chụp ảnh màn hình và gửi mã OTP ngân hàng cho người gọi để họ tự rút.",
+          "Vay mượn thêm tiền từ đồng nghiệp để chuyển cho kịp."
+        ],
+        correct: 0,
+        tip: "Công nghệ Deepfake giả được mặt và giọng! Gặp nhờ chuyển tiền gấp → NGẮT MÁY, GỌI SỐ DI ĐỘNG CHÍNH CHỦ."
+      },
+      {
+        id: 9,
+        cat: "cds",
+        catName: "Chuyển đổi số & VNeID",
+        q: "“Dịch vụ công trực tuyến toàn trình” có đặc điểm gì nổi bật?",
+        opts: [
+          "Thực hiện trực tuyến toàn bộ quy trình từ nộp hồ sơ, thanh toán phí đến nhận kết quả mà không cần đến trực tiếp cơ quan.",
+          "Chỉ xem được thông báo hướng dẫn trên mạng, còn mọi bước nộp hồ sơ vẫn phải ra quầy.",
+          "Chỉ cho phép nộp hồ sơ vào ban đêm sau giờ hành chính.",
+          "Người dân vẫn phải nộp kèm toàn bộ bản giấy công chứng trực tiếp cho tất cả thủ tục."
+        ],
+        correct: 0,
+        tip: "Từ khóa vàng: TOÀN TRÌNH = làm online TỪ ĐẦU ĐẾN CUỐI (nộp → thanh toán → nhận kết quả)."
+      },
+      {
+        id: 10,
+        cat: "cds",
+        catName: "Chuyển đổi số & VNeID",
+        q: "Nguyên tắc xây dựng cơ sở dữ liệu quốc gia “Đúng - Đủ - Sạch - Sống” có nghĩa là gì?",
+        opts: [
+          "Dữ liệu chính xác, đầy đủ, được làm sạch không trùng lặp và cập nhật liên tục theo thời gian thực.",
+          "Dữ liệu chỉ cần nhập một lần duy nhất rồi giữ nguyên không bao giờ sửa.",
+          "Dữ liệu được sao chép ra nhiều file Word riêng lẻ trên máy cá nhân.",
+          "Chỉ thu thập họ tên người dân, không cần kiểm tra độ chính xác."
+        ],
+        correct: 0,
+        tip: "Đúng (chính xác) – Đủ (không thiếu) – Sạch (không trùng lặp/rác) – Sống (cập nhật thường xuyên)."
+      },
+      {
+        id: 11,
+        cat: "cds",
+        catName: "Chuyển đổi số & VNeID",
+        q: "Cán bộ, công chức, viên chức nên dùng tài khoản nào thống nhất để đăng nhập trên cổng Bình dân học vụ số?",
+        opts: [
+          "Tài khoản định danh điện tử VNeID thống nhất xuyên suốt quá trình học và thi.",
+          "Mỗi ngày tạo một tài khoản Gmail khác nhau để học từng bài lẻ.",
+          "Mượn tài khoản của đồng nghiệp đăng nhập học chung cho nhanh.",
+          "Đăng nhập bằng tài khoản mạng xã hội Facebook hoặc TikTok."
+        ],
+        correct: 0,
+        tip: "Luôn dùng THỐNG NHẤT tài khoản VNeID của chính mình để đồng bộ tiến độ và cấp chứng nhận ký số."
+      },
+      {
+        id: 12,
+        cat: "attt",
+        catName: "An toàn thông tin",
+        q: "Mã độc tống tiền (Ransomware) nguy hiểm như thế nào và cách phòng ngừa quan trọng nhất là gì?",
+        opts: [
+          "Mã hóa khóa toàn bộ dữ liệu để đòi tiền chuộc; cần sao lưu dữ liệu định kỳ và không mở file lạ/phần mềm bẻ khóa.",
+          "Chỉ làm máy tính kêu tiếng bíp nhỏ khi khởi động lại.",
+          "Có thể tự hết hoàn toàn nếu rút dây mạng trong 5 phút rồi cắm lại.",
+          "Chỉ lây qua bàn phím và chuột không dây, không lây qua email hay USB."
+        ],
+        correct: 0,
+        tip: "Ransomware = KHÓA DỮ LIỆU ĐÒI TIỀN CHUỘC. Phòng ngừa tốt nhất: SAO LƯU ĐỊNH KỲ + không tải file/crack lạ."
+      },
+      {
+        id: 13,
+        cat: "cds",
+        catName: "Chuyển đổi số & VNeID",
+        q: "Giá trị pháp lý của chữ ký số chuyên dùng trên văn bản điện tử cơ quan nhà nước là gì?",
+        opts: [
+          "Đảm bảo tính xác thực, toàn vẹn, chống chối bỏ và có giá trị pháp lý tương đương chữ ký tay và con dấu.",
+          "Chỉ để trang trí cho văn bản điện tử trông đẹp mắt hơn.",
+          "Chỉ có giá trị tham khảo nội bộ, bắt buộc in ra ký tay lại mọi văn bản.",
+          "Ai chụp ảnh chữ ký tay chèn vào file Word cũng được coi là chữ ký số."
+        ],
+        correct: 0,
+        tip: "Chữ ký số ≠ ảnh chụp chữ ký! Chữ ký số có giá trị pháp lý TƯƠNG ĐƯƠNG chữ ký tay + con dấu."
+      },
+      {
+        id: 14,
+        cat: "cds",
+        catName: "Chuyển đổi số & VNeID",
+        q: "Lợi ích lớn nhất của Điện toán đám mây (Cloud Computing) trong công việc hành chính là gì?",
+        opts: [
+          "Lưu trữ, chia sẻ và cộng tác xử lý tài liệu linh hoạt qua mạng với phân quyền truy cập rõ ràng.",
+          "Chỉ mở được file khi ngồi đúng chiếc máy tính bàn đã lưu file đó.",
+          "Không cần kết nối Internet vẫn tải được dữ liệu từ máy chủ ở xa.",
+          "Tự động công khai toàn bộ file mật cho mọi người trên mạng xem."
+        ],
+        correct: 0,
+        tip: "Cloud (Đám mây) = lưu trữ & làm việc CHUNG online mọi lúc mọi nơi + có PHÂN QUYỀN an toàn."
+      },
+      {
+        id: 15,
+        cat: "attt",
+        catName: "An toàn thông tin",
+        q: "Khi sử dụng Wifi công cộng miễn phí (quán cà phê, sân bay), cán bộ cần lưu ý gì để bảo đảm an toàn thông tin?",
+        opts: [
+          "Hạn chế đăng nhập hệ thống công vụ nội bộ hoặc giao dịch tài chính nhạy cảm trên mạng Wifi công cộng không mật khẩu.",
+          "Tải và cập nhật tất cả phần mềm mật của cơ quan qua Wifi công cộng cho tiết kiệm 4G.",
+          "Tắt luôn tường lửa và phần mềm diệt virus để mạng chạy nhanh hơn.",
+          "Cứ Wifi nào tên càng lạ và không có mật khẩu là càng an toàn."
+        ],
+        correct: 0,
+        tip: "Wifi công cộng miễn phí tiềm ẩn nguy cơ nghe lén → TRÁNH giao dịch tài chính/đăng nhập hệ thống công vụ nhạy cảm."
+      }
+    ];
+
+    const HVS_DICT = [
+      { term: "Chuyển đổi số", def: "Thay đổi cách làm việc cũ sang làm trên nền tảng số, dữ liệu số để phục vụ người dân nhanh và minh bạch hơn.", tip: "Hay hỏi: Khác với chỉ quét giấy sang file (số hóa)." },
+      { term: "Số hóa", def: "Chuyển tài liệu giấy, ảnh, hồ sơ vật lý sang dạng tệp điện tử (PDF, Word, ảnh) lưu trên máy tính.", tip: "Là bước đầu tiên để tiến tới chuyển đổi số." },
+      { term: "GenAI (AI tạo sinh)", def: "Trí tuệ nhân tạo biết viết văn bản, tóm tắt báo cáo, làm bảng biểu, tạo ảnh (như ChatGPT, Gemini).", tip: "Là trợ lý hỗ trợ, không thay thế trách nhiệm con người." },
+      { term: "Prompt (Câu lệnh)", def: "Câu yêu cầu bạn gõ để giao việc cho AI. Càng rõ vai trò, bối cảnh, định dạng thì kết quả càng chuẩn.", tip: "Công thức: Vai trò + Bối cảnh + Nhiệm vụ + Định dạng." },
+      { term: "Ảo giác AI", def: "Hiện tượng AI tự “bịa” thông tin, số liệu hoặc điều luật không có thật nhưng viết nghe rất hợp lý.", tip: "Luôn phải kiểm chứng lại bằng văn bản gốc!" },
+      { term: "Bảo mật AI công vụ", def: "Quy tắc giữ bí mật khi dùng AI công cộng: xóa thông tin nhạy cảm trước khi hỏi AI.", tip: "Cấm tải văn bản mật, CCCD, SĐT công dân lên AI." },
+      { term: "Phishing (Giả mạo)", def: "Tin nhắn/email giả danh sếp, ngân hàng, cơ quan thuế gửi link lạ để lừa lấy mật khẩu hoặc tiền.", tip: "Cách xử lý: Không bấm link, xác minh qua kênh chính thức." },
+      { term: "Deepfake", def: "Công nghệ AI ghép giả khuôn mặt và giọng nói cực giống người thật trong video/cuộc gọi.", tip: "Nhờ chuyển khoản gấp → ngắt máy, gọi số chính chủ." },
+      { term: "2FA / MFA", def: "Xác thực 2 lớp (đa yếu tố): ngoài mật khẩu còn cần mã OTP, vân tay hoặc VNeID mới vào được.", tip: "Tăng độ an toàn gấp nhiều lần cho tài khoản." },
+      { term: "Ransomware", def: "Mã độc tống tiền — khóa chặt toàn bộ file trong máy tính rồi đòi trả tiền mới mở khóa.", tip: "Phòng ngừa số 1: Sao lưu dữ liệu định kỳ (backup)." },
+      { term: "Cloud (Đám mây)", def: "Kho lưu trữ trên Internet (như Google Drive, OneDrive) giúp truy cập và làm chung file từ nhiều máy.", tip: "Lợi ích: Linh hoạt, cộng tác tốt, cần phân quyền rõ." },
+      { term: "VNeID mức 2", def: "Tài khoản định danh điện tử xác thực sinh trắc học, tích hợp CCCD, BHYT, GPLX và đăng nhập dịch vụ công.", tip: "Dùng thống nhất để học Bình dân học vụ số." },
+      { term: "Dịch vụ công toàn trình", def: "Thủ tục hành chính làm online 100% từ nộp hồ sơ, thanh toán đến nhận kết quả.", tip: "Từ khóa: Không cần đến trực tiếp cơ quan." },
+      { term: "Chữ ký số", def: "Con dấu & chữ ký điện tử mã hóa an toàn gắn trên văn bản số, khác hoàn toàn ảnh chụp chữ ký tay.", tip: "Có giá trị pháp lý như chữ ký tay + con dấu." },
+      { term: "Đúng - Đủ - Sạch - Sống", def: "4 tiêu chuẩn bắt buộc của dữ liệu quốc gia: chính xác, không thiếu, không trùng lặp, cập nhật thường xuyên.", tip: "Rất hay ra trong câu hỏi trắc nghiệm chuyên đề 1." },
+      { term: "Khung năng lực số", def: "Thước đo kỹ năng dùng công nghệ, an toàn mạng, khai thác thông tin và AI của mỗi cán bộ, công chức.", tip: "Mục tiêu hoàn thành để nhận chứng nhận ký số." }
+    ];
+
+    const HVS_PROMPTS = [
+      {
+        title: "1. Tóm tắt văn bản / báo cáo dài thành 5 ý chính",
+        text: "Bạn là chuyên viên tổng hợp hành chính. Hãy tóm tắt đoạn văn bản dưới đây thành 5 gạch đầu dòng ngắn gọn, dễ hiểu, nêu rõ: mục tiêu chính, việc cần làm ngay và mốc thời gian (nếu có). Giữ giọng văn trang trọng, súc tích.\n\n[Dán nội dung đã xóa tên riêng/số liệu mật vào đây]"
+      },
+      {
+        title: "2. Lập dàn ý báo cáo tuần / kế hoạch công tác",
+        text: "Bạn là trợ lý văn phòng cơ quan nhà nước. Hãy lập dàn ý một bản báo cáo công tác tuần về chủ đề: [nhập chủ đề]. Chia rõ 4 phần: Kết quả đã thực hiện, Khó khăn vướng mắc, Đề xuất kiến nghị, và Kế hoạch tuần tới. Trình bày gọn gàng dạng gạch đầu dòng."
+      },
+      {
+        title: "3. Rà soát lỗi chính tả & chuẩn hóa câu chữ hành chính",
+        text: "Hãy kiểm tra lỗi chính tả, dấu câu và gợi ý cách diễn đạt lại đoạn văn dưới đây sao cho rõ ràng, chuẩn văn phong hành chính công vụ Việt Nam, nhưng không làm thay đổi ý nghĩa gốc:\n\n[Dán đoạn văn nháp của bạn vào đây]"
+      },
+      {
+        title: "4. Tạo bộ 10 câu hỏi trắc nghiệm ôn tập từ tài liệu",
+        text: "Từ nội dung tài liệu dưới đây, hãy tạo 10 câu hỏi trắc nghiệm (mỗi câu có 4 đáp án A, B, C, D và chỉ 1 đáp án đúng). Sau mỗi câu, ghi rõ 1 dòng giải thích từ khóa ngắn gọn để dễ nhớ:\n\n[Dán đoạn tài liệu ôn tập/bài giảng vào đây]"
+      }
+    ];
+
+    function shuffleArr(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    let quizCat = "all";
+    let quizItems = [];
+    let quizAnswers = {};
+
+    function buildQuiz(shouldShuffle = false) {
+      const base = quizCat === "all"
+        ? HVS_QUIZ_BANK
+        : HVS_QUIZ_BANK.filter((item) => item.cat === quizCat);
+      const list = shouldShuffle ? shuffleArr(base) : base.slice();
+      quizItems = list.map((item) => {
+        const indexedOpts = item.opts.map((text, idx) => ({
+          text,
+          isCorrect: idx === item.correct
+        }));
+        const opts = shouldShuffle ? shuffleArr(indexedOpts) : indexedOpts;
+        return { ...item, shuffledOpts: opts };
+      });
+      quizAnswers = {};
+      renderQuiz();
+    }
+
+    function updateQuizScore() {
+      const total = quizItems.length;
+      const answeredKeys = Object.keys(quizAnswers);
+      const answered = answeredKeys.length;
+      let correctCount = 0;
+      answeredKeys.forEach((qid) => {
+        if (quizAnswers[qid].isCorrect) correctCount++;
+      });
+      const score100 = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+      document.getElementById("qAnswered").textContent = `${answered}/${total}`;
+      document.getElementById("qScore").textContent = `${score100}/100`;
+
+      const scoreBox = document.getElementById("qScoreBox");
+      const stateBox = document.getElementById("qStateBox");
+      const stateEl = document.getElementById("qState");
+
+      scoreBox.classList.remove("pass", "warn");
+      stateBox.classList.remove("pass", "warn");
+
+      if (answered === 0) {
+        stateEl.textContent = "≥ 80 điểm";
+      } else if (score100 >= 80 && answered === total) {
+        scoreBox.classList.add("pass");
+        stateBox.classList.add("pass");
+        stateEl.textContent = "🎯 Đạt chuẩn!";
+      } else if (answered === total) {
+        scoreBox.classList.add("warn");
+        stateBox.classList.add("warn");
+        stateEl.textContent = "Ôn lại nhé!";
+      } else {
+        stateEl.textContent = `Đúng ${correctCount} câu`;
+      }
+    }
+
+    function renderQuiz() {
+      const letters = ["A", "B", "C", "D"];
+      const listEl = document.getElementById("quizList");
+      listEl.innerHTML = quizItems.map((item, qIdx) => {
+        const ans = quizAnswers[item.id];
+        const cardCls = ans ? (ans.isCorrect ? "q-card correct" : "q-card wrong") : "q-card";
+        const optsHtml = item.shuffledOpts.map((opt, oIdx) => {
+          let optCls = "q-opt";
+          if (ans) {
+            if (opt.isCorrect) optCls += " is-correct";
+            else if (ans.chosenIdx === oIdx) optCls += " is-wrong";
+          }
+          return `
+            <button type="button" class="${optCls}" data-qid="${item.id}" data-oidx="${oIdx}" ${ans ? "disabled" : ""}>
+              <span class="q-opt-letter">${letters[oIdx]}</span>
+              <span>${escapeHtml(opt.text)}</span>
+            </button>`;
+        }).join("");
+
+        const explainHtml = ans ? `
+          <div class="q-explain">
+            <strong>${ans.isCorrect ? "✅ Chính xác!" : "❌ Chưa đúng!"} 🔑 Mẹo nhớ Từ Khóa Vàng:</strong> ${escapeHtml(item.tip)}
+          </div>` : "";
+
+        return `
+          <article class="${cardCls}">
+            <div class="q-meta">
+              <span>Câu ${qIdx + 1}/${quizItems.length}</span>
+              <span class="q-cat">${escapeHtml(item.catName)}</span>
+            </div>
+            <div class="q-text">${escapeHtml(item.q)}</div>
+            <div class="q-opts">${optsHtml}</div>
+            ${explainHtml}
+          </article>
+        `;
+      }).join("");
+      updateQuizScore();
+    }
+
+    document.getElementById("quizList").addEventListener("click", (e) => {
+      const btn = e.target.closest("button.q-opt");
+      if (!btn || btn.disabled) return;
+      const qid = Number(btn.dataset.qid);
+      const oIdx = Number(btn.dataset.oidx);
+      const item = quizItems.find((x) => x.id === qid);
+      if (!item || quizAnswers[qid]) return;
+      quizAnswers[qid] = {
+        chosenIdx: oIdx,
+        isCorrect: Boolean(item.shuffledOpts[oIdx].isCorrect)
+      };
+      renderQuiz();
+    });
+
+    document.querySelectorAll("#quizFilterGroup .chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#quizFilterGroup .chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        quizCat = chip.dataset.qcat;
+        buildQuiz(true);
+      });
+    });
+
+    document.getElementById("btnShuffleQuiz").addEventListener("click", () => {
+      buildQuiz(true);
+      showToast("Đã đảo ngẫu nhiên câu hỏi & đáp án!");
+    });
+
+    // Sub-view switching inside Bình dân học vụ số
+    document.querySelectorAll("[data-hvs-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.hvsMode;
+        document.querySelectorAll("[data-hvs-mode]").forEach((b) => b.classList.toggle("active", b === btn));
+        document.getElementById("hvs-view-quiz").classList.toggle("hidden", mode !== "quiz");
+        document.getElementById("hvs-view-dict").classList.toggle("hidden", mode !== "dict");
+        document.getElementById("hvs-view-tips").classList.toggle("hidden", mode !== "tips");
+      });
+    });
+
+    // Render Dictionary
+    function renderDict(query = "") {
+      const q = query.trim().toLowerCase();
+      const filtered = q
+        ? HVS_DICT.filter((d) =>
+            d.term.toLowerCase().includes(q) ||
+            d.def.toLowerCase().includes(q) ||
+            d.tip.toLowerCase().includes(q))
+        : HVS_DICT;
+
+      const grid = document.getElementById("dictGrid");
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;">Không tìm thấy thuật ngữ phù hợp. Bạn thử gõ ngắn hơn nhé (VD: AI, VNeID, mật khẩu).</div>`;
+        return;
+      }
+      grid.innerHTML = filtered.map((d) => `
+        <div class="dict-item">
+          <div class="dict-term">${escapeHtml(d.term)}</div>
+          <div class="dict-def">${escapeHtml(d.def)}</div>
+          <div class="dict-tip">💡 ${escapeHtml(d.tip)}</div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("dictSearch").addEventListener("input", (e) => {
+      renderDict(e.target.value);
+    });
+
+    // Render Prompts
+    function renderPrompts() {
+      const container = document.getElementById("promptList");
+      container.innerHTML = HVS_PROMPTS.map((p, idx) => `
+        <div class="prompt-card">
+          <div class="prompt-head">
+            <strong>${escapeHtml(p.title)}</strong>
+            <button type="button" class="btn btn-primary btn-sm" data-prompt-idx="${idx}">📋 Sao chép câu lệnh</button>
+          </div>
+          <div class="prompt-text">${escapeHtml(p.text)}</div>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("promptList").addEventListener("click", async (e) => {
+      const btn = e.target.closest("button[data-prompt-idx]");
+      if (!btn) return;
+      const p = HVS_PROMPTS[Number(btn.dataset.promptIdx)];
+      if (!p) return;
+      try {
+        await navigator.clipboard.writeText(p.text);
+        showToast("Đã sao chép câu lệnh! Dán vào ChatGPT/Gemini dùng ngay");
+      } catch (err) {
+        showToast("Trình duyệt không hỗ trợ sao chép tự động");
+      }
+    });
+
+    // =========================================================================
     // KHỞI CHẠY BAN ĐẦU
     // =========================================================================
     renderAffiliate();
+    buildQuiz(false);
+    renderDict();
+    renderPrompts();
     loadLedger();
     renderLedger();
     calculateElectricity();
