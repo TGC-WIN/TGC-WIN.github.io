@@ -3,103 +3,162 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TGC-WIN | Trang web cá nhân</title>
+  <title>TGC — Thiết kế Bio Link, Thiệp Cưới Online & Danh Thiếp Điện Tử</title>
+  <meta name="description" content="Cửa hàng TGC: Thiết kế Bio Link, Thiệp Cưới Online, Danh Thiếp Điện Tử đẹp, giao nhanh trong ngày, không phí duy trì." />
   <style>
     :root {
-      --bg: #0f172a;
-      --bg-soft: #1e293b;
-      --card: rgba(30, 41, 59, 0.78);
-      --border: rgba(148, 163, 184, 0.22);
+      --bg: #090d16;
+      --bg-card: rgba(18, 24, 38, 0.86);
+      --border: rgba(148, 163, 184, 0.2);
       --text: #f8fafc;
       --muted: #cbd5e1;
+      --dim: #94a3b8;
       --accent: #38bdf8;
       --accent-2: #818cf8;
-      --shadow: 0 20px 50px rgba(2, 6, 23, 0.45);
+      --pink: #f472b6;
+      --gold: #fbbf24;
+      --zalo: #0068ff;
+      --shadow: 0 18px 42px rgba(2, 6, 23, 0.48);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background:
-        radial-gradient(circle at top left, rgba(56, 189, 248, 0.18), transparent 36%),
-        radial-gradient(circle at bottom right, rgba(129, 140, 248, 0.2), transparent 36%),
+        radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.16), transparent 34%),
+        radial-gradient(circle at 85% 15%, rgba(129, 140, 248, 0.16), transparent 34%),
+        radial-gradient(circle at 50% 90%, rgba(244, 114, 182, 0.1), transparent 36%),
         var(--bg);
       color: var(--text);
+      line-height: 1.6;
       min-height: 100vh;
-      line-height: 1.65;
-      padding: 32px 18px 48px;
+      padding-bottom: 92px;
     }
 
     .container {
-      max-width: 960px;
+      width: 100%;
+      max-width: 980px;
       margin: 0 auto;
+      padding: 0 16px;
     }
 
-    .hero {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 48px 36px;
-      text-align: center;
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(12px);
-      margin-bottom: 28px;
+    /* Top Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      background: rgba(9, 13, 22, 0.78);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
     }
 
-    .badge {
-      display: inline-block;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: #7dd3fc;
-      font-size: 0.9rem;
-      font-weight: 600;
-      margin-bottom: 20px;
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
     }
 
-    .avatar {
-      width: 92px;
-      height: 92px;
-      border-radius: 50%;
-      margin: 0 auto 20px;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: 0.04em;
+    }
+
+    .brand-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
       display: grid;
       place-items: center;
-      font-size: 2rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: #0b1120;
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 12px 30px rgba(56, 189, 248, 0.32);
+      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.28);
     }
 
-    h1 {
-      font-size: clamp(2rem, 4.8vw, 3rem);
-      line-height: 1.2;
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--zalo);
+      color: #fff;
+      font-size: 0.86rem;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 6px 18px rgba(0, 104, 255, 0.35);
+      transition: transform 0.18s ease;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-1px);
+    }
+
+    /* Hero */
+    .hero {
+      text-align: center;
+      padding: 40px 0 32px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: #7dd3fc;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.95rem, 6vw, 3rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
       margin-bottom: 14px;
-      background: linear-gradient(90deg, #ffffff, #bae6fd, #c7d2fe);
+    }
+
+    .grad-text {
+      background: linear-gradient(90deg, #7dd3fc, #a5b4fc, #f9a8d4);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
     }
 
-    .subtitle {
-      max-width: 620px;
-      margin: 0 auto 28px;
+    .hero p {
+      max-width: 600px;
+      margin: 0 auto 24px;
       color: var(--muted);
-      font-size: 1.08rem;
+      font-size: 1rem;
     }
 
-    .cta-group {
+    .hero-actions {
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 14px;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 360px;
+      margin: 0 auto;
     }
 
     .btn {
@@ -107,11 +166,18 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 12px 22px;
+      padding: 13px 20px;
       border-radius: 14px;
-      font-weight: 600;
+      font-weight: 700;
+      font-size: 0.96rem;
       text-decoration: none;
-      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
     }
 
     .btn:hover {
@@ -120,173 +186,587 @@
 
     .btn-primary {
       background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #0b1120;
-      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.28);
+      color: #09101d;
+      box-shadow: 0 12px 26px rgba(56, 189, 248, 0.28);
     }
 
-    .btn-secondary {
-      background: rgba(15, 23, 42, 0.6);
+    .btn-zalo {
+      background: var(--zalo);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(0, 104, 255, 0.3);
+    }
+
+    .btn-outline {
+      background: rgba(15, 23, 42, 0.72);
       color: var(--text);
       border: 1px solid var(--border);
     }
 
-    .btn-secondary:hover {
-      border-color: rgba(125, 211, 252, 0.6);
+    .btn-outline:hover {
+      border-color: rgba(125, 211, 252, 0.55);
     }
 
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 18px;
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    /* Section Header */
+    section {
+      padding: 26px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      margin-bottom: 22px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.4rem, 4vw, 1.9rem);
+      margin-bottom: 6px;
+    }
+
+    .section-head p {
+      color: var(--dim);
+      font-size: 0.94rem;
+    }
+
+    /* Product Cards */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 20px;
-      margin-bottom: 28px;
+      grid-template-columns: 1fr;
+      gap: 18px;
     }
 
     .card {
-      background: var(--card);
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 26px;
+      border-radius: 24px;
+      overflow: hidden;
       box-shadow: var(--shadow);
-      backdrop-filter: blur(10px);
       display: flex;
       flex-direction: column;
-      gap: 10px;
     }
 
-    .icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      font-size: 1.35rem;
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.25);
+    .preview {
+      height: 158px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
     }
 
-    .card h2 {
-      font-size: 1.2rem;
+    .preview-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: rgba(9, 13, 22, 0.65);
       color: #fff;
+      backdrop-filter: blur(6px);
     }
 
-    .card p {
-      color: var(--muted);
-      font-size: 0.97rem;
-      flex: 1;
+    /* Mini mockups inside cards */
+    .preview-bio {
+      background: linear-gradient(135deg, #4c1d95, #be185d, #1d4ed8);
     }
 
-    .card a {
-      color: #7dd3fc;
-      text-decoration: none;
-      font-weight: 600;
-      margin-top: 6px;
-      display: inline-block;
+    .mock-phone {
+      width: 112px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 16px;
+      padding: 10px 8px;
+      backdrop-filter: blur(8px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
     }
 
-    .card a:hover {
-      text-decoration: underline;
+    .mock-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fde68a, #f9a8d4);
     }
 
-    .about {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 28px;
-      box-shadow: var(--shadow);
-      margin-bottom: 24px;
+    .mock-bar {
+      width: 100%;
+      height: 11px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.85);
     }
 
-    .about h2 {
-      font-size: 1.3rem;
+    .mock-bar.short {
+      width: 65%;
+      height: 7px;
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    .preview-wedding {
+      background: linear-gradient(135deg, #f8f1e7, #efe1cd, #e7d3b7);
+      color: #6b4f35;
+    }
+
+    .mock-invite {
+      width: 150px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid #d4af7a;
+      border-radius: 12px;
+      padding: 14px 10px;
+      text-align: center;
+      box-shadow: 0 10px 24px rgba(107, 79, 53, 0.18);
+    }
+
+    .mock-invite small {
+      display: block;
+      font-size: 0.62rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #b0834c;
+      margin-bottom: 4px;
+    }
+
+    .mock-invite strong {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 0.96rem;
+      color: #5c4028;
+      display: block;
+    }
+
+    .mock-invite span {
+      font-size: 0.7rem;
+      color: #8c6d4e;
+    }
+
+    .preview-ecard {
+      background: linear-gradient(135deg, #0b0f19, #1f2430, #2d2517);
+    }
+
+    .mock-ecard {
+      width: 175px;
+      background: linear-gradient(135deg, #161b26, #0f131c);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+    }
+
+    .mock-ecard strong {
+      display: block;
+      color: #fbbf24;
+      font-size: 0.92rem;
+      letter-spacing: 0.03em;
+    }
+
+    .mock-ecard span {
+      display: block;
+      color: #cbd5e1;
+      font-size: 0.7rem;
       margin-bottom: 10px;
     }
 
-    .about p {
+    .mock-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mock-dots i {
+      width: 18px;
+      height: 18px;
+      border-radius: 6px;
+      background: rgba(251, 191, 36, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      display: inline-block;
+    }
+
+    .card-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 12px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .card-top h3 {
+      font-size: 1.18rem;
+      line-height: 1.3;
+    }
+
+    .price {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #7dd3fc;
+      white-space: nowrap;
+    }
+
+    .price.gold {
+      color: #fbbf24;
+    }
+
+    .card-body p {
       color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    .features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.9rem;
+      color: #e2e8f0;
+      margin-bottom: 4px;
+    }
+
+    .card-actions {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .card-actions .btn {
+      padding: 11px 12px;
+      font-size: 0.89rem;
+      border-radius: 12px;
+    }
+
+    /* Steps */
+    .steps {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .step {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: #0b1120;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    }
+
+    .step h3 {
+      font-size: 1.03rem;
+      margin-bottom: 4px;
+    }
+
+    .step p {
+      color: var(--muted);
+      font-size: 0.91rem;
+    }
+
+    /* Contact Box */
+    .contact-box {
+      background: linear-gradient(135deg, rgba(14, 116, 144, 0.22), rgba(79, 70, 229, 0.22));
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      border-radius: 24px;
+      padding: 28px 20px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-box h2 {
+      font-size: 1.45rem;
+      margin-bottom: 8px;
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 20px;
+    }
+
+    .contact-btns {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 360px;
+      margin: 0 auto;
     }
 
     footer {
       text-align: center;
-      color: #94a3b8;
-      font-size: 0.92rem;
+      color: var(--dim);
+      font-size: 0.86rem;
+      padding: 26px 0 8px;
     }
 
-    @media (max-width: 600px) {
-      .hero {
-        padding: 36px 22px;
+    /* Floating Zalo Button */
+    .fab-zalo {
+      position: fixed;
+      right: 16px;
+      bottom: 18px;
+      z-index: 30;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      border-radius: 999px;
+      background: var(--zalo);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      box-shadow: 0 12px 28px rgba(0, 104, 255, 0.45);
+      border: 2px solid rgba(255, 255, 255, 0.25);
+      transition: transform 0.2s ease;
+    }
+
+    .fab-zalo:hover {
+      transform: translateY(-3px);
+    }
+
+    /* Responsive Desktop */
+    @media (min-width: 640px) {
+      .hero-actions {
+        flex-direction: row;
+        max-width: none;
+        justify-content: center;
       }
 
-      .card, .about {
-        padding: 22px;
+      .contact-btns {
+        flex-direction: row;
+        max-width: none;
+        justify-content: center;
       }
 
-      .btn {
-        width: 100%;
+      .steps {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .step {
+        flex-direction: column;
+      }
+    }
+
+    @media (min-width: 820px) {
+      .grid {
+        grid-template-columns: repeat(3, 1fr);
       }
     }
   </style>
 </head>
 <body>
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <span class="brand-logo">TGC</span>
+        <span>Cửa hàng TGC</span>
+      </a>
+      <a class="nav-cta" href="https://zalo.me/0388636166" target="_blank" rel="noopener">
+        💬 Zalo đặt làm
+      </a>
+    </div>
+  </header>
+
   <main class="container">
     <section class="hero">
-      <div class="badge">✨ Chào mừng đến với trang web đầu tiên</div>
-      <div class="avatar">TW</div>
-      <h1>Xin chào, mình là TGC-WIN</h1>
-      <p class="subtitle">
-        Đây là trang web cá nhân miễn phí được tạo trên GitHub Pages — nơi giới thiệu bản thân
-        và lưu giữ hành trình học tập, khám phá công nghệ mỗi ngày.
+      <div class="pill">⚡ Thiết kế đẹp · Giao nhanh trong ngày</div>
+      <h1>
+        Biến trang cá nhân của bạn<br />
+        <span class="grad-text">thật đẹp & chuyên nghiệp</span>
+      </h1>
+      <p>
+        <strong>TGC</strong> chuyên thiết kế <strong>Bio Link</strong>, <strong>Thiệp Cưới Online</strong> và
+        <strong>Danh Thiếp Điện Tử</strong>. Làm trọn gói từ A–Z, <strong>không phí duy trì hàng tháng</strong>.
       </p>
-      <div class="cta-group">
-        <a class="btn btn-primary" href="https://github.com/TGC-WIN" target="_blank" rel="noopener">
-          Xem hồ sơ GitHub
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#mau-dep">👀 Xem 3 mẫu demo thật</a>
+        <a class="btn btn-zalo" href="https://zalo.me/0388636166" target="_blank" rel="noopener">
+          💬 Nhắn Zalo: 0388 636 166
         </a>
-        <a class="btn btn-secondary" href="https://github.com/TGC-WIN/tai-lieu-hoc-tap" target="_blank" rel="noopener">
-          Mở kho tài liệu học tập
-        </a>
+      </div>
+      <div class="trust-row">
+        <span>✅ Xem trước ưng ý mới thanh toán</span>
+        <span>✅ Chỉnh sửa theo màu & ảnh riêng</span>
+        <span>✅ Hỗ trợ dùng mượt trên điện thoại</span>
       </div>
     </section>
 
-    <section class="grid">
-      <article class="card">
-        <div class="icon">👤</div>
-        <h2>Trang hồ sơ cá nhân</h2>
-        <p>
-          Xem phần giới thiệu tổng quan, mục tiêu học tập và các kho lưu trữ công khai trên GitHub của mình.
-        </p>
-        <a href="https://github.com/TGC-WIN" target="_blank" rel="noopener">Đi tới github.com/TGC-WIN →</a>
-      </article>
+    <section id="mau-dep">
+      <div class="section-head">
+        <h2>Các mẫu đang bán chạy tại TGC</h2>
+        <p>Bấm <strong>“Xem mẫu thật”</strong> để trải nghiệm trực tiếp trên điện thoại của bạn</p>
+      </div>
 
-      <article class="card">
-        <div class="icon">📚</div>
-        <h2>Tài liệu học tập</h2>
-        <p>
-          Nơi tổng hợp ghi chú, tài liệu tham khảo và những bài tập nhỏ trong quá trình tìm hiểu GitHub.
-        </p>
-        <a href="https://github.com/TGC-WIN/tai-lieu-hoc-tap" target="_blank" rel="noopener">Xem kho tài liệu →</a>
-      </article>
+      <div class="grid">
+        <!-- Card 1: Bio Link -->
+        <article class="card">
+          <div class="preview preview-bio">
+            <span class="preview-tag">🔥 Bán chạy</span>
+            <div class="mock-phone" aria-hidden="true">
+              <div class="mock-avatar"></div>
+              <div class="mock-bar short"></div>
+              <div class="mock-bar"></div>
+              <div class="mock-bar"></div>
+              <div class="mock-bar"></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <h3>Bio Link Shop / TikToker</h3>
+              <span class="price">99.000đ</span>
+            </div>
+            <p>Gom mọi link Shopee, TikTok, Facebook, Zalo và bảng giá vào 1 đường link siêu đẹp để gắn Bio.</p>
+            <ul class="features">
+              <li>✓ Phối màu nổi bật theo thương hiệu</li>
+              <li>✓ Tối ưu mở từ TikTok cực nhanh</li>
+              <li>✓ Miễn phí gắn ảnh & đổi chữ 2 lần</li>
+            </ul>
+            <div class="card-actions">
+              <a class="btn btn-outline" href="demo-biolink.html">Xem mẫu thật</a>
+              <a class="btn btn-zalo" href="https://zalo.me/0388636166" target="_blank" rel="noopener">Đặt làm ngay</a>
+            </div>
+          </div>
+        </article>
 
-      <article class="card">
-        <div class="icon">🚀</div>
-        <h2>Dễ dàng tùy chỉnh</h2>
-        <p>
-          Bạn có thể cập nhật tên hiển thị, sở thích, hình ảnh hoặc thêm liên kết mạng xã hội bất cứ lúc nào.
-        </p>
-        <a href="https://github.com/TGC-WIN/TGC-WIN.github.io" target="_blank" rel="noopener">Quản lý trang web →</a>
-      </article>
+        <!-- Card 2: Wedding -->
+        <article class="card">
+          <div class="preview preview-wedding">
+            <span class="preview-tag">💍 Được yêu thích</span>
+            <div class="mock-invite" aria-hidden="true">
+              <small>Thiệp mời cưới</small>
+              <strong>Minh Anh &amp; Hoàng Nam</strong>
+              <span>20 · 11 · 2027</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <h3>Thiệp Cưới Online</h3>
+              <span class="price gold">149.000đ</span>
+            </div>
+            <p>Thiệp mời sang trọng gửi qua Zalo/Facebook cực tiện, có đồng hồ đếm ngược và sổ lời chúc.</p>
+            <ul class="features">
+              <li>✓ Đếm ngược ngày cưới tự động</li>
+              <li>✓ Bản đồ chỉ đường & khung lời chúc</li>
+              <li>✓ Tặng kèm mã QR mừng cưới</li>
+            </ul>
+            <div class="card-actions">
+              <a class="btn btn-outline" href="demo-thiepcuoi.html">Xem mẫu thật</a>
+              <a class="btn btn-zalo" href="https://zalo.me/0388636166" target="_blank" rel="noopener">Đặt làm ngay</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: E-Card -->
+        <article class="card">
+          <div class="preview preview-ecard">
+            <span class="preview-tag">💼 Sang trọng</span>
+            <div class="mock-ecard" aria-hidden="true">
+              <strong>NGUYỄN TRỌNG ĐỨC</strong>
+              <span>Tư vấn BĐS &amp; Đầu tư</span>
+              <div class="mock-dots">
+                <i></i><i></i><i></i>
+              </div>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-top">
+              <h3>Danh Thiếp Điện Tử (E-Card)</h3>
+              <span class="price gold">199.000đ</span>
+            </div>
+            <p>Khẳng định uy tín cho dân kinh doanh, sale BĐS/ô tô/bảo hiểm, chủ spa & freelancer.</p>
+            <ul class="features">
+              <li>✓ Nút Gọi, Zalo, Email 1 chạm</li>
+              <li>✓ Nút “Lưu danh bạ” tự động (.vcf)</li>
+              <li>✓ Phong cách tối giản, cao cấp</li>
+            </ul>
+            <div class="card-actions">
+              <a class="btn btn-outline" href="demo-ecard.html">Xem mẫu thật</a>
+              <a class="btn btn-zalo" href="https://zalo.me/0388636166" target="_blank" rel="noopener">Đặt làm ngay</a>
+            </div>
+          </div>
+        </article>
+      </div>
     </section>
 
-    <section class="about">
-      <h2>Về trang này</h2>
-      <p>
-        Trang web được thiết kế gọn gàng, hiển thị đẹp trên cả máy tính lẫn điện thoại và hoạt động hoàn toàn miễn phí
-        nhờ GitHub Pages. Nội dung hiện tại là bản mẫu thân thiện — chỉ cần thêm thông tin cá nhân của bạn là có ngay
-        một góc nhỏ mang dấu ấn riêng trên Internet!
-      </p>
+    <section>
+      <div class="section-head">
+        <h2>Quy trình đặt làm siêu đơn giản</h2>
+        <p>Chỉ 3 bước nhanh gọn — không cần biết kỹ thuật</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div>
+            <h3>Chọn mẫu bạn thích</h3>
+            <p>Bấm xem thử 3 mẫu ở trên và chọn kiểu phù hợp nhất với nhu cầu của bạn.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div>
+            <h3>Nhắn Zalo gửi thông tin</h3>
+            <p>Gửi tên, ảnh, số điện thoại và các đường link bạn muốn gắn qua Zalo <strong>0388 636 166</strong>.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div>
+            <h3>Xem trước ưng ý mới thanh toán</h3>
+            <p>TGC gửi link chạy thật để bạn kiểm tra trên điện thoại, ưng ý hoàn toàn mới chuyển khoản!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="contact-box">
+        <h2>Cần tư vấn hoặc làm mẫu theo yêu cầu riêng?</h2>
+        <p>Nhắn tin trực tiếp cho <strong>TGC</strong> để được tư vấn mẫu đẹp và báo giá nhanh trong vài phút.</p>
+        <div class="contact-btns">
+          <a class="btn btn-zalo" href="https://zalo.me/0388636166" target="_blank" rel="noopener">
+            💬 Zalo: 0388 636 166
+          </a>
+          <a class="btn btn-outline" href="https://www.tiktok.com/@tgc11011011?_r=1&_t=ZS-9Ci5QjkGXFi" target="_blank" rel="noopener">
+            🎵 TikTok: @tgc11011011
+          </a>
+        </div>
+      </div>
     </section>
 
     <footer>
-      © 2027 TGC-WIN · Được lưu trữ miễn phí trên GitHub Pages
+      © 2027 <strong>TGC</strong> · Thiết kế Bio Link · Thiệp Cưới Online · Danh Thiếp Điện Tử
     </footer>
   </main>
+
+  <a class="fab-zalo" href="https://zalo.me/0388636166" target="_blank" rel="noopener" aria-label="Nhắn Zalo TGC">
+    💬 Zalo 0388 636 166
+  </a>
 </body>
 </html>
