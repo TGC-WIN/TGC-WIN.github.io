@@ -3,22 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TGC — Thiết kế Bio Link, Thiệp Cưới Online & Danh Thiếp Điện Tử</title>
-  <meta name="description" content="Cửa hàng TGC: Thiết kế Bio Link, Thiệp Cưới Online, Danh Thiếp Điện Tử đẹp, giao nhanh trong ngày, không phí duy trì." />
+  <title>TGC Tiện Ích — Công cụ đời sống miễn phí cho người Việt</title>
+  <meta name="description" content="TGC Tiện Ích: Tính tiền điện 5 bậc EVN mới nhất, Sổ thu chi & ghi nợ lưu trên điện thoại, Tính vay trả góp & lãi tiết kiệm, Tạo mã QR ngân hàng VietQR miễn phí." />
   <style>
     :root {
-      --bg: #090d16;
-      --bg-card: rgba(18, 24, 38, 0.86);
-      --border: rgba(148, 163, 184, 0.2);
-      --text: #f8fafc;
-      --muted: #cbd5e1;
-      --dim: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #818cf8;
-      --pink: #f472b6;
-      --gold: #fbbf24;
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --dim: #64748b;
+      --border: #e2e8f0;
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-soft: #e0f2fe;
+      --green: #059669;
+      --green-soft: #d1fae5;
+      --red: #dc2626;
+      --red-soft: #fee2e2;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --shopee: #ee4d2d;
       --zalo: #0068ff;
-      --shadow: 0 18px 42px rgba(2, 6, 23, 0.48);
+      --radius: 18px;
+      --shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
     }
 
     * {
@@ -28,137 +36,276 @@
       -webkit-tap-highlight-color: transparent;
     }
 
-    html {
-      scroll-behavior: smooth;
-    }
-
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background:
-        radial-gradient(circle at 15% 0%, rgba(56, 189, 248, 0.16), transparent 34%),
-        radial-gradient(circle at 85% 15%, rgba(129, 140, 248, 0.16), transparent 34%),
-        radial-gradient(circle at 50% 90%, rgba(244, 114, 182, 0.1), transparent 36%),
-        var(--bg);
+      background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
-      min-height: 100vh;
-      padding-bottom: 92px;
+      line-height: 1.55;
+      font-size: 16px;
+      padding-bottom: 48px;
     }
 
     .container {
       width: 100%;
-      max-width: 980px;
+      max-width: 780px;
       margin: 0 auto;
-      padding: 0 16px;
+      padding: 0 14px;
     }
 
-    /* Top Nav */
+    /* Header */
     header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      backdrop-filter: blur(14px);
-      background: rgba(9, 13, 22, 0.78);
-      border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+      background: linear-gradient(135deg, #0369a1 0%, #0284c7 58%, #0ea5e9 100%);
+      color: #fff;
+      padding: 18px 0 22px;
+      box-shadow: 0 6px 20px rgba(2, 132, 199, 0.25);
     }
 
-    .nav {
+    .header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 60px;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text);
-      font-weight: 800;
-      font-size: 1.15rem;
-      letter-spacing: 0.04em;
+      gap: 12px;
     }
 
-    .brand-logo {
-      width: 36px;
-      height: 36px;
-      border-radius: 11px;
+    .brand-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: #fff;
+      color: var(--primary-dark);
       display: grid;
       place-items: center;
-      font-size: 0.9rem;
       font-weight: 900;
-      color: #0b1120;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      box-shadow: 0 8px 20px rgba(56, 189, 248, 0.28);
+      font-size: 1.08rem;
+      letter-spacing: 0.02em;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.16);
+      flex-shrink: 0;
     }
 
-    .nav-cta {
+    .brand h1 {
+      font-size: 1.3rem;
+      line-height: 1.2;
+      font-weight: 800;
+    }
+
+    .brand p {
+      font-size: 0.88rem;
+      color: rgba(255, 255, 255, 0.92);
+      margin-top: 2px;
+    }
+
+    .header-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hdr-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 8px 14px;
+      padding: 8px 13px;
       border-radius: 999px;
-      background: var(--zalo);
-      color: #fff;
       font-size: 0.86rem;
       font-weight: 700;
       text-decoration: none;
-      box-shadow: 0 6px 18px rgba(0, 104, 255, 0.35);
-      transition: transform 0.18s ease;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      transition: background 0.18s ease;
     }
 
-    .nav-cta:hover {
-      transform: translateY(-1px);
+    .hdr-btn:hover {
+      background: rgba(255, 255, 255, 0.3);
     }
 
-    /* Hero */
-    .hero {
-      text-align: center;
-      padding: 40px 0 32px;
+    /* Tabs */
+    .tabs-wrap {
+      margin-top: -12px;
+      margin-bottom: 16px;
     }
 
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: rgba(56, 189, 248, 0.12);
-      border: 1px solid rgba(56, 189, 248, 0.32);
-      color: #7dd3fc;
-      font-size: 0.84rem;
-      font-weight: 600;
-      margin-bottom: 18px;
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      background: var(--surface);
+      padding: 8px;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
     }
 
-    .hero h1 {
-      font-size: clamp(1.95rem, 6vw, 3rem);
-      line-height: 1.18;
-      letter-spacing: -0.02em;
-      margin-bottom: 14px;
-    }
-
-    .grad-text {
-      background: linear-gradient(90deg, #7dd3fc, #a5b4fc, #f9a8d4);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-
-    .hero p {
-      max-width: 600px;
-      margin: 0 auto 24px;
+    .tab-btn {
+      border: 1px solid transparent;
+      background: var(--surface-soft);
       color: var(--muted);
-      font-size: 1rem;
+      border-radius: 14px;
+      padding: 12px 10px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: all 0.18s ease;
+      text-align: center;
     }
 
-    .hero-actions {
+    .tab-btn:hover {
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 6px 14px rgba(2, 132, 199, 0.28);
+    }
+
+    @media (min-width: 640px) {
+      .tabs {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .tab-btn {
+        font-size: 0.92rem;
+        flex-direction: column;
+        gap: 4px;
+        padding: 12px 8px;
+      }
+      .tab-btn .t-ico {
+        font-size: 1.25rem;
+      }
+    }
+
+    /* Cards */
+    .panel {
+      display: none;
+    }
+
+    .panel.active {
+      display: block;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
       display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-width: 360px;
-      margin: 0 auto;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    /* Form Controls */
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--bg);
+      padding: 5px;
+      border-radius: 13px;
+      margin-bottom: 16px;
+    }
+
+    .mode-btn {
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--surface);
+      color: var(--primary-dark);
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .form-grid.two {
+        grid-template-columns: 1fr 1fr;
+      }
+      .form-grid.three {
+        grid-template-columns: 1fr 1fr 1fr;
+      }
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 6px;
+    }
+
+    .field small {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--dim);
+      margin-top: 4px;
+    }
+
+    input[type="number"],
+    input[type="text"],
+    select {
+      width: 100%;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1.02rem;
+      font-weight: 600;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.16);
     }
 
     .btn {
@@ -166,607 +313,1489 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 13px 20px;
-      border-radius: 14px;
-      font-weight: 700;
-      font-size: 0.96rem;
-      text-decoration: none;
+      width: 100%;
+      padding: 14px 18px;
+      border-radius: 13px;
       border: none;
+      font-family: inherit;
+      font-size: 1.02rem;
+      font-weight: 800;
       cursor: pointer;
-      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      margin-top: 14px;
     }
 
     .btn:active {
       transform: scale(0.98);
     }
 
-    .btn:hover {
-      transform: translateY(-2px);
-    }
-
     .btn-primary {
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-      color: #09101d;
-      box-shadow: 0 12px 26px rgba(56, 189, 248, 0.28);
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.25);
     }
 
-    .btn-zalo {
-      background: var(--zalo);
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-green {
+      background: var(--green);
       color: #fff;
-      box-shadow: 0 10px 24px rgba(0, 104, 255, 0.3);
     }
 
     .btn-outline {
-      background: rgba(15, 23, 42, 0.72);
+      background: var(--surface-soft);
       color: var(--text);
+      border: 1.5px solid #cbd5e1;
+    }
+
+    .btn-sm {
+      width: auto;
+      padding: 8px 12px;
+      font-size: 0.86rem;
+      margin-top: 0;
+      border-radius: 10px;
+    }
+
+    /* Result Boxes */
+    .result-box {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: 16px;
+      background: #f0f9ff;
+      border: 1.5px solid #bae6fd;
+    }
+
+    .result-total-label {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #0369a1;
+    }
+
+    .result-total {
+      font-size: clamp(1.7rem, 6vw, 2.2rem);
+      font-weight: 900;
+      color: #0c4a6e;
+      line-height: 1.2;
+      margin: 4px 0 8px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .stat-grid.three {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .stat-grid.four {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .stat {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 12px;
+    }
+
+    .stat .label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stat .val {
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-top: 2px;
+      word-break: break-word;
+    }
+
+    .stat.green { background: var(--green-soft); border-color: #a7f3d0; }
+    .stat.green .val { color: #065f46; }
+    .stat.red { background: var(--red-soft); border-color: #fecaca; }
+    .stat.red .val { color: #991b1b; }
+    .stat.amber { background: var(--amber-soft); border-color: #fde68a; }
+    .stat.amber .val { color: #92400e; }
+    .stat.blue { background: var(--primary-soft); border-color: #bae6fd; }
+    .stat.blue .val { color: #075985; }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 14px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
       border: 1px solid var(--border);
     }
 
-    .btn-outline:hover {
-      border-color: rgba(125, 211, 252, 0.55);
+    th, td {
+      padding: 10px 10px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
     }
 
-    .trust-row {
+    th:first-child, td:first-child {
+      text-align: left;
+    }
+
+    th {
+      background: #e0f2fe;
+      color: #0c4a6e;
+      font-weight: 800;
+      font-size: 0.85rem;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .alert {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+
+    .alert-amber {
+      background: var(--amber-soft);
+      border: 1px solid #fcd34d;
+      color: #78350f;
+    }
+
+    .alert-green {
+      background: var(--green-soft);
+      border: 1px solid #6ee7b7;
+      color: #065f46;
+    }
+
+    .alert-red {
+      background: var(--red-soft);
+      border: 1px solid #fca5a5;
+      color: #991b1b;
+    }
+
+    .alert-blue {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+    }
+
+    /* Ledger List */
+    .ledger-toolbar {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px 18px;
-      margin-top: 22px;
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    /* Section Header */
-    section {
-      padding: 26px 0;
-    }
-
-    .section-head {
-      text-align: center;
-      margin-bottom: 22px;
-    }
-
-    .section-head h2 {
-      font-size: clamp(1.4rem, 4vw, 1.9rem);
-      margin-bottom: 6px;
-    }
-
-    .section-head p {
-      color: var(--dim);
-      font-size: 0.94rem;
-    }
-
-    /* Product Cards */
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 18px;
-    }
-
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-    }
-
-    .preview {
-      height: 158px;
-      padding: 18px;
-      display: flex;
       align-items: center;
-      justify-content: center;
-      position: relative;
-      overflow: hidden;
+      justify-content: space-between;
+      gap: 8px;
+      margin: 16px 0 10px;
     }
 
-    .preview-tag {
-      position: absolute;
-      top: 12px;
-      left: 12px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.74rem;
-      font-weight: 700;
-      background: rgba(9, 13, 22, 0.65);
-      color: #fff;
-      backdrop-filter: blur(6px);
-    }
-
-    /* Mini mockups inside cards */
-    .preview-bio {
-      background: linear-gradient(135deg, #4c1d95, #be185d, #1d4ed8);
-    }
-
-    .mock-phone {
-      width: 112px;
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.3);
-      border-radius: 16px;
-      padding: 10px 8px;
-      backdrop-filter: blur(8px);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 5px;
-    }
-
-    .mock-avatar {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #fde68a, #f9a8d4);
-    }
-
-    .mock-bar {
-      width: 100%;
-      height: 11px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.85);
-    }
-
-    .mock-bar.short {
-      width: 65%;
-      height: 7px;
-      background: rgba(255, 255, 255, 0.6);
-    }
-
-    .preview-wedding {
-      background: linear-gradient(135deg, #f8f1e7, #efe1cd, #e7d3b7);
-      color: #6b4f35;
-    }
-
-    .mock-invite {
-      width: 150px;
-      background: rgba(255, 255, 255, 0.88);
-      border: 1px solid #d4af7a;
-      border-radius: 12px;
-      padding: 14px 10px;
-      text-align: center;
-      box-shadow: 0 10px 24px rgba(107, 79, 53, 0.18);
-    }
-
-    .mock-invite small {
-      display: block;
-      font-size: 0.62rem;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: #b0834c;
-      margin-bottom: 4px;
-    }
-
-    .mock-invite strong {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 0.96rem;
-      color: #5c4028;
-      display: block;
-    }
-
-    .mock-invite span {
-      font-size: 0.7rem;
-      color: #8c6d4e;
-    }
-
-    .preview-ecard {
-      background: linear-gradient(135deg, #0b0f19, #1f2430, #2d2517);
-    }
-
-    .mock-ecard {
-      width: 175px;
-      background: linear-gradient(135deg, #161b26, #0f131c);
-      border: 1px solid rgba(251, 191, 36, 0.55);
-      border-radius: 14px;
-      padding: 14px;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
-    }
-
-    .mock-ecard strong {
-      display: block;
-      color: #fbbf24;
-      font-size: 0.92rem;
-      letter-spacing: 0.03em;
-    }
-
-    .mock-ecard span {
-      display: block;
-      color: #cbd5e1;
-      font-size: 0.7rem;
-      margin-bottom: 10px;
-    }
-
-    .mock-dots {
+    .filter-group {
       display: flex;
       gap: 6px;
+      flex-wrap: wrap;
     }
 
-    .mock-dots i {
-      width: 18px;
-      height: 18px;
-      border-radius: 6px;
-      background: rgba(251, 191, 36, 0.18);
-      border: 1px solid rgba(251, 191, 36, 0.4);
-      display: inline-block;
+    .chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--muted);
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    .card-body {
-      padding: 20px;
+    .chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .ledger-list {
       display: flex;
       flex-direction: column;
-      flex: 1;
-      gap: 12px;
+      gap: 9px;
     }
 
-    .card-top {
+    .ledger-item {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
+      padding: 12px 13px;
+      border-radius: 13px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      flex-wrap: wrap;
     }
 
-    .card-top h3 {
-      font-size: 1.18rem;
-      line-height: 1.3;
+    .ledger-item.paid {
+      opacity: 0.68;
     }
 
-    .price {
-      font-size: 1.2rem;
+    .ledger-info {
+      flex: 1;
+      min-width: 170px;
+    }
+
+    .ledger-title {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+
+    .ledger-meta {
+      font-size: 0.8rem;
+      color: var(--dim);
+      margin-top: 2px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.74rem;
       font-weight: 800;
-      color: #7dd3fc;
+      margin-right: 6px;
+    }
+
+    .badge-thu { background: var(--green-soft); color: #065f46; }
+    .badge-chi { background: var(--red-soft); color: #991b1b; }
+    .badge-no { background: var(--amber-soft); color: #92400e; }
+    .badge-done { background: #e2e8f0; color: #334155; }
+
+    .ledger-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ledger-amount {
+      font-size: 1.02rem;
+      font-weight: 800;
       white-space: nowrap;
     }
 
-    .price.gold {
-      color: #fbbf24;
+    .amt-thu { color: var(--green); }
+    .amt-chi { color: var(--red); }
+    .amt-no { color: var(--amber); }
+
+    .icon-btn {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: var(--text);
+      border-radius: 9px;
+      padding: 6px 9px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    .card-body p {
-      color: var(--muted);
-      font-size: 0.93rem;
+    .icon-btn.ok {
+      background: var(--green-soft);
+      border-color: #6ee7b7;
+      color: #065f46;
     }
 
-    .features {
-      list-style: none;
+    .icon-btn.del {
+      background: var(--red-soft);
+      border-color: #fca5a5;
+      color: #991b1b;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--dim);
+      padding: 22px 12px;
+      font-size: 0.92rem;
+      background: var(--surface-soft);
+      border-radius: 13px;
+      border: 1px dashed #cbd5e1;
+    }
+
+    /* QR Box */
+    .qr-result {
+      margin-top: 18px;
+      text-align: center;
+      padding: 18px;
+      border-radius: 16px;
+      background: var(--surface-soft);
+      border: 1.5px solid #cbd5e1;
+    }
+
+    .qr-result img {
+      max-width: 100%;
+      width: 310px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #fff;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+    }
+
+    .qr-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    /* Affiliate Section */
+    .aff-card {
+      background: #fffaf5;
+      border: 1.5px solid #fed7aa;
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .aff-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .aff-head h3 {
+      font-size: 1.04rem;
+      color: #9a3412;
+      font-weight: 800;
+    }
+
+    .aff-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: #c2410c;
+      background: #ffedd5;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .aff-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 560px) {
+      .aff-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .aff-item {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      font-size: 0.9rem;
-      color: #e2e8f0;
-      margin-bottom: 4px;
+      padding: 13px;
+      border-radius: 14px;
+      background: #fff;
+      border: 1px solid #fed7aa;
+      text-decoration: none;
+      color: var(--text);
+      transition: transform 0.16s ease, border-color 0.16s ease;
     }
 
-    .card-actions {
-      margin-top: auto;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
+    .aff-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--shopee);
     }
 
-    .card-actions .btn {
-      padding: 11px 12px;
-      font-size: 0.89rem;
-      border-radius: 12px;
-    }
-
-    /* Steps */
-    .steps {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 14px;
-    }
-
-    .step {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 20px;
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-    }
-
-    .step-num {
-      flex-shrink: 0;
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      font-weight: 800;
-      font-size: 1.05rem;
-      color: #0b1120;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    }
-
-    .step h3 {
-      font-size: 1.03rem;
-      margin-bottom: 4px;
-    }
-
-    .step p {
-      color: var(--muted);
-      font-size: 0.91rem;
-    }
-
-    /* Contact Box */
-    .contact-box {
-      background: linear-gradient(135deg, rgba(14, 116, 144, 0.22), rgba(79, 70, 229, 0.22));
-      border: 1px solid rgba(125, 211, 252, 0.28);
-      border-radius: 24px;
-      padding: 28px 20px;
-      text-align: center;
-      box-shadow: var(--shadow);
-    }
-
-    .contact-box h2 {
+    .aff-ico {
       font-size: 1.45rem;
-      margin-bottom: 8px;
     }
 
-    .contact-box p {
+    .aff-name {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: #1e293b;
+      line-height: 1.35;
+    }
+
+    .aff-desc {
+      font-size: 0.81rem;
       color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 20px;
+      flex: 1;
     }
 
-    .contact-btns {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      max-width: 360px;
-      margin: 0 auto;
+    .aff-cta {
+      display: inline-block;
+      margin-top: 4px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--shopee);
     }
 
+    .aff-note {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: #9a3412;
+      opacity: 0.85;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 99;
+      box-shadow: 0 10px 26px rgba(15, 23, 42, 0.35);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Footer */
     footer {
       text-align: center;
-      color: var(--dim);
-      font-size: 0.86rem;
-      padding: 26px 0 8px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-top: 8px;
+      padding: 16px 12px;
     }
 
-    /* Floating Zalo Button */
-    .fab-zalo {
-      position: fixed;
-      right: 16px;
-      bottom: 18px;
-      z-index: 30;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 12px 16px;
-      border-radius: 999px;
-      background: var(--zalo);
-      color: #fff;
+    footer a {
+      color: var(--primary-dark);
       font-weight: 700;
-      font-size: 0.92rem;
       text-decoration: none;
-      box-shadow: 0 12px 28px rgba(0, 104, 255, 0.45);
-      border: 2px solid rgba(255, 255, 255, 0.25);
-      transition: transform 0.2s ease;
     }
 
-    .fab-zalo:hover {
-      transform: translateY(-3px);
-    }
-
-    /* Responsive Desktop */
-    @media (min-width: 640px) {
-      .hero-actions {
-        flex-direction: row;
-        max-width: none;
-        justify-content: center;
-      }
-
-      .contact-btns {
-        flex-direction: row;
-        max-width: none;
-        justify-content: center;
-      }
-
-      .steps {
-        grid-template-columns: repeat(3, 1fr);
-      }
-
-      .step {
-        flex-direction: column;
-      }
-    }
-
-    @media (min-width: 820px) {
-      .grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
+    .hidden {
+      display: none !important;
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="container nav">
-      <a class="brand" href="#">
-        <span class="brand-logo">TGC</span>
-        <span>Cửa hàng TGC</span>
-      </a>
-      <a class="nav-cta" href="https://zalo.me/0388636166" target="_blank" rel="noopener">
-        💬 Zalo đặt làm
-      </a>
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-icon">TGC</div>
+        <div>
+          <h1>TGC Tiện Ích</h1>
+          <p>Bộ công cụ đời sống miễn phí · Nhanh · Dễ dùng</p>
+        </div>
+      </div>
+      <div class="header-links">
+        <a class="hdr-btn" href="https://www.tiktok.com/@tgc11011011?_r=1&_t=ZS-9Ci5QjkGXFi" target="_blank" rel="noopener">
+          🎵 TikTok @tgc11011011
+        </a>
+        <a class="hdr-btn" href="https://zalo.me/0388636166" target="_blank" rel="noopener">
+          💬 Góp ý Zalo
+        </a>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <section class="hero">
-      <div class="pill">⚡ Thiết kế đẹp · Giao nhanh trong ngày</div>
-      <h1>
-        Biến trang cá nhân của bạn<br />
-        <span class="grad-text">thật đẹp & chuyên nghiệp</span>
-      </h1>
-      <p>
-        <strong>TGC</strong> chuyên thiết kế <strong>Bio Link</strong>, <strong>Thiệp Cưới Online</strong> và
-        <strong>Danh Thiếp Điện Tử</strong>. Làm trọn gói từ A–Z, <strong>không phí duy trì hàng tháng</strong>.
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#mau-dep">👀 Xem 3 mẫu demo thật</a>
-        <a class="btn btn-zalo" href="https://zalo.me/0388636166" target="_blank" rel="noopener">
-          💬 Nhắn Zalo: 0388 636 166
-        </a>
+    <div class="tabs-wrap">
+      <nav class="tabs" aria-label="Chọn công cụ tiện ích">
+        <button class="tab-btn active" type="button" data-tab="tien-dien">
+          <span class="t-ico">⚡</span>
+          <span>Tính tiền điện</span>
+        </button>
+        <button class="tab-btn" type="button" data-tab="thu-chi">
+          <span class="t-ico">📒</span>
+          <span>Sổ thu chi &amp; nợ</span>
+        </button>
+        <button class="tab-btn" type="button" data-tab="lai-suat">
+          <span class="t-ico">💰</span>
+          <span>Vay &amp; tiết kiệm</span>
+        </button>
+        <button class="tab-btn" type="button" data-tab="vietqr">
+          <span class="t-ico">💳</span>
+          <span>Tạo QR ngân hàng</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- TAB 1: TÍNH TIỀN ĐIỆN -->
+    <section class="panel active" id="panel-tien-dien">
+      <div class="card">
+        <h2 class="card-title">⚡ Tính Tiền Điện Sinh Hoạt 5 Bậc EVN</h2>
+        <p class="card-sub">Áp dụng biểu giá 5 bậc mới nhất theo <strong>Quyết định 2892/QĐ-BCT</strong> (hiệu lực 01/11/2026) và so sánh giá điện phòng trọ.</p>
+
+        <div class="mode-switch">
+          <button type="button" class="mode-btn active" id="elecModeKwh">Nhập số điện (kWh)</button>
+          <button type="button" class="mode-btn" id="elecModeMeter">Nhập chỉ số công tơ</button>
+        </div>
+
+        <div class="form-grid" id="elecKwhWrap">
+          <div class="field">
+            <label for="elecKwh">Số điện tiêu thụ trong tháng (kWh)</label>
+            <input type="number" id="elecKwh" min="0" step="1" value="250" inputmode="numeric" />
+          </div>
+        </div>
+
+        <div class="form-grid two hidden" id="elecMeterWrap">
+          <div class="field">
+            <label for="elecOld">Chỉ số cũ (tháng trước)</label>
+            <input type="number" id="elecOld" min="0" step="1" placeholder="VD: 1200" inputmode="numeric" />
+          </div>
+          <div class="field">
+            <label for="elecNew">Chỉ số mới (hiện tại)</label>
+            <input type="number" id="elecNew" min="0" step="1" placeholder="VD: 1450" inputmode="numeric" />
+          </div>
+        </div>
+
+        <div class="form-grid three" style="margin-top: 12px;">
+          <div class="field">
+            <label for="elecVat">Thuế VAT</label>
+            <select id="elecVat">
+              <option value="8" selected>8% (Đang áp dụng)</option>
+              <option value="10">10%</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="elecHouseholds">Số hộ dùng chung</label>
+            <input type="number" id="elecHouseholds" min="1" max="20" step="1" value="1" inputmode="numeric" />
+            <small>Ở trọ: cứ 4 người = 1 hộ</small>
+          </div>
+          <div class="field">
+            <label for="elecRentPrice">Giá chủ trọ thu (đ/kWh)</label>
+            <input type="number" id="elecRentPrice" min="0" step="100" placeholder="VD: 3500" inputmode="numeric" />
+            <small>Để trống nếu dùng điện nhà nước</small>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" type="button" id="btnCalcElec">⚡ Tính tiền điện ngay</button>
+
+        <div class="result-box hidden" id="elecResult"></div>
       </div>
-      <div class="trust-row">
-        <span>✅ Xem trước ưng ý mới thanh toán</span>
-        <span>✅ Chỉnh sửa theo màu & ảnh riêng</span>
-        <span>✅ Hỗ trợ dùng mượt trên điện thoại</span>
+
+      <div class="aff-card">
+        <div class="aff-head">
+          <h3>🛒 Đồ hay giúp tiết kiệm tiền điện mỗi tháng</h3>
+          <span class="aff-tag">Gợi ý trên Shopee</span>
+        </div>
+        <div class="aff-grid" id="aff-tien-dien"></div>
+        <p class="aff-note">* Các liên kết gợi ý có thể mang lại khoản hoa hồng nhỏ giúp TGC duy trì công cụ miễn phí cho bà con.</p>
       </div>
     </section>
 
-    <section id="mau-dep">
-      <div class="section-head">
-        <h2>Các mẫu đang bán chạy tại TGC</h2>
-        <p>Bấm <strong>“Xem mẫu thật”</strong> để trải nghiệm trực tiếp trên điện thoại của bạn</p>
+    <!-- TAB 2: SỔ THU CHI & GHI NỢ -->
+    <section class="panel" id="panel-thu-chi">
+      <div class="card">
+        <h2 class="card-title">📒 Sổ Thu Chi &amp; Ghi Nợ Nhanh</h2>
+        <p class="card-sub">Dữ liệu được <strong>lưu tự động ngay trên điện thoại của bạn</strong> — không cần đăng nhập, tắt máy mở lại vẫn còn nguyên.</p>
+
+        <div class="stat-grid four">
+          <div class="stat green">
+            <div class="label">Tổng Thu</div>
+            <div class="val" id="sumThu">0 đ</div>
+          </div>
+          <div class="stat red">
+            <div class="label">Tổng Chi</div>
+            <div class="val" id="sumChi">0 đ</div>
+          </div>
+          <div class="stat blue">
+            <div class="label">Còn Dư</div>
+            <div class="val" id="sumDu">0 đ</div>
+          </div>
+          <div class="stat amber">
+            <div class="label">Đang Cho Nợ</div>
+            <div class="val" id="sumNo">0 đ</div>
+          </div>
+        </div>
+
+        <form id="ledgerForm" style="margin-top: 16px;">
+          <div class="form-grid three">
+            <div class="field">
+              <label for="lgType">Loại ghi chép</label>
+              <select id="lgType">
+                <option value="chi">🔴 Khoản Chi</option>
+                <option value="thu">🟢 Khoản Thu</option>
+                <option value="no">🟡 Cho Vay / Khách Nợ</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="lgName">Tên / Nội dung</label>
+              <input type="text" id="lgName" placeholder="VD: Tiền chợ, Chú Ba mua thiếu" required maxlength="80" />
+            </div>
+            <div class="field">
+              <label for="lgAmount">Số tiền (VNĐ)</label>
+              <input type="number" id="lgAmount" min="1000" step="1000" placeholder="VD: 150000" required inputmode="numeric" />
+            </div>
+          </div>
+          <button class="btn btn-green" type="submit">➕ Thêm vào sổ</button>
+        </form>
+
+        <div class="ledger-toolbar">
+          <div class="filter-group">
+            <button type="button" class="chip active" data-filter="all">Tất cả</button>
+            <button type="button" class="chip" data-filter="thuchi">Thu / Chi</button>
+            <button type="button" class="chip" data-filter="no">Sổ nợ</button>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-outline btn-sm" id="btnCopyLedger">📋 Sao chép tóm tắt</button>
+            <button type="button" class="btn btn-outline btn-sm" id="btnClearLedger">🗑️ Xóa hết</button>
+          </div>
+        </div>
+
+        <div class="ledger-list" id="ledgerList"></div>
       </div>
 
-      <div class="grid">
-        <!-- Card 1: Bio Link -->
-        <article class="card">
-          <div class="preview preview-bio">
-            <span class="preview-tag">🔥 Bán chạy</span>
-            <div class="mock-phone" aria-hidden="true">
-              <div class="mock-avatar"></div>
-              <div class="mock-bar short"></div>
-              <div class="mock-bar"></div>
-              <div class="mock-bar"></div>
-              <div class="mock-bar"></div>
-            </div>
-          </div>
-          <div class="card-body">
-            <div class="card-top">
-              <h3>Bio Link Shop / TikToker</h3>
-              <span class="price">99.000đ</span>
-            </div>
-            <p>Gom mọi link Shopee, TikTok, Facebook, Zalo và bảng giá vào 1 đường link siêu đẹp để gắn Bio.</p>
-            <ul class="features">
-              <li>✓ Phối màu nổi bật theo thương hiệu</li>
-              <li>✓ Tối ưu mở từ TikTok cực nhanh</li>
-              <li>✓ Miễn phí gắn ảnh & đổi chữ 2 lần</li>
-            </ul>
-            <div class="card-actions">
-              <a class="btn btn-outline" href="demo-biolink.html">Xem mẫu thật</a>
-              <a class="btn btn-zalo" href="https://zalo.me/0388636166" target="_blank" rel="noopener">Đặt làm ngay</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Card 2: Wedding -->
-        <article class="card">
-          <div class="preview preview-wedding">
-            <span class="preview-tag">💍 Được yêu thích</span>
-            <div class="mock-invite" aria-hidden="true">
-              <small>Thiệp mời cưới</small>
-              <strong>Minh Anh &amp; Hoàng Nam</strong>
-              <span>20 · 11 · 2027</span>
-            </div>
-          </div>
-          <div class="card-body">
-            <div class="card-top">
-              <h3>Thiệp Cưới Online</h3>
-              <span class="price gold">149.000đ</span>
-            </div>
-            <p>Thiệp mời sang trọng gửi qua Zalo/Facebook cực tiện, có đồng hồ đếm ngược và sổ lời chúc.</p>
-            <ul class="features">
-              <li>✓ Đếm ngược ngày cưới tự động</li>
-              <li>✓ Bản đồ chỉ đường & khung lời chúc</li>
-              <li>✓ Tặng kèm mã QR mừng cưới</li>
-            </ul>
-            <div class="card-actions">
-              <a class="btn btn-outline" href="demo-thiepcuoi.html">Xem mẫu thật</a>
-              <a class="btn btn-zalo" href="https://zalo.me/0388636166" target="_blank" rel="noopener">Đặt làm ngay</a>
-            </div>
-          </div>
-        </article>
-
-        <!-- Card 3: E-Card -->
-        <article class="card">
-          <div class="preview preview-ecard">
-            <span class="preview-tag">💼 Sang trọng</span>
-            <div class="mock-ecard" aria-hidden="true">
-              <strong>NGUYỄN TRỌNG ĐỨC</strong>
-              <span>Tư vấn BĐS &amp; Đầu tư</span>
-              <div class="mock-dots">
-                <i></i><i></i><i></i>
-              </div>
-            </div>
-          </div>
-          <div class="card-body">
-            <div class="card-top">
-              <h3>Danh Thiếp Điện Tử (E-Card)</h3>
-              <span class="price gold">199.000đ</span>
-            </div>
-            <p>Khẳng định uy tín cho dân kinh doanh, sale BĐS/ô tô/bảo hiểm, chủ spa & freelancer.</p>
-            <ul class="features">
-              <li>✓ Nút Gọi, Zalo, Email 1 chạm</li>
-              <li>✓ Nút “Lưu danh bạ” tự động (.vcf)</li>
-              <li>✓ Phong cách tối giản, cao cấp</li>
-            </ul>
-            <div class="card-actions">
-              <a class="btn btn-outline" href="demo-ecard.html">Xem mẫu thật</a>
-              <a class="btn btn-zalo" href="https://zalo.me/0388636166" target="_blank" rel="noopener">Đặt làm ngay</a>
-            </div>
-          </div>
-        </article>
+      <div class="aff-card">
+        <div class="aff-head">
+          <h3>🛒 Dụng cụ quản lý tiền &amp; bán hàng tiện lợi</h3>
+          <span class="aff-tag">Gợi ý trên Shopee</span>
+        </div>
+        <div class="aff-grid" id="aff-thu-chi"></div>
+        <p class="aff-note">* Các liên kết gợi ý có thể mang lại khoản hoa hồng nhỏ giúp TGC duy trì công cụ miễn phí cho bà con.</p>
       </div>
     </section>
 
-    <section>
-      <div class="section-head">
-        <h2>Quy trình đặt làm siêu đơn giản</h2>
-        <p>Chỉ 3 bước nhanh gọn — không cần biết kỹ thuật</p>
+    <!-- TAB 3: TÍNH VAY TRẢ GÓP & TIẾT KIỆM -->
+    <section class="panel" id="panel-lai-suat">
+      <div class="card">
+        <h2 class="card-title">💰 Tính Vay Trả Góp &amp; Lãi Tiết Kiệm</h2>
+        <p class="card-sub">Kiểm tra trước số tiền phải đóng hàng tháng khi mua xe, điện thoại trả góp hoặc vay ngân hàng — tránh bị nhầm lãi suất.</p>
+
+        <div class="mode-switch">
+          <button type="button" class="mode-btn active" id="loanModeBorrow">Vay / Mua trả góp</button>
+          <button type="button" class="mode-btn" id="loanModeSave">Gửi tiết kiệm</button>
+        </div>
+
+        <!-- Vay / Trả góp -->
+        <div id="loanBorrowForm">
+          <div class="form-grid two">
+            <div class="field">
+              <label for="loanPrincipal">Số tiền vay / còn thiếu trả góp (VNĐ)</label>
+              <input type="number" id="loanPrincipal" min="100000" step="100000" value="20000000" inputmode="numeric" />
+            </div>
+            <div class="field">
+              <label for="loanMonths">Thời hạn vay (tháng)</label>
+              <input type="number" id="loanMonths" min="1" max="360" step="1" value="12" inputmode="numeric" />
+            </div>
+            <div class="field">
+              <label for="loanRate">Lãi suất (%)</label>
+              <input type="number" id="loanRate" min="0" step="0.01" value="1.5" inputmode="decimal" />
+            </div>
+            <div class="field">
+              <label for="loanRateUnit">Đơn vị lãi suất</label>
+              <select id="loanRateUnit">
+                <option value="month" selected>%/tháng (Thường ghi khi trả góp)</option>
+                <option value="year">%/năm (Ngân hàng thường ghi)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top: 12px;">
+            <label for="loanMethod">Cách tính lãi</label>
+            <select id="loanMethod">
+              <option value="reducing" selected>Dư nợ giảm dần (Ngân hàng — lãi giảm dần theo tháng)</option>
+              <option value="flat">Lãi phẳng trên gốc ban đầu (Công ty tài chính / trả góp)</option>
+            </select>
+          </div>
+
+          <button class="btn btn-primary" type="button" id="btnCalcLoan">💰 Tính tiền phải trả</button>
+          <div class="result-box hidden" id="loanResult"></div>
+        </div>
+
+        <!-- Gửi tiết kiệm -->
+        <div id="loanSaveForm" class="hidden">
+          <div class="form-grid three">
+            <div class="field">
+              <label for="saveAmount">Số tiền gửi (VNĐ)</label>
+              <input type="number" id="saveAmount" min="100000" step="100000" value="50000000" inputmode="numeric" />
+            </div>
+            <div class="field">
+              <label for="saveRate">Lãi suất (%/năm)</label>
+              <input type="number" id="saveRate" min="0" step="0.05" value="5.5" inputmode="decimal" />
+            </div>
+            <div class="field">
+              <label for="saveMonths">Kỳ hạn (tháng)</label>
+              <input type="number" id="saveMonths" min="1" max="120" step="1" value="12" inputmode="numeric" />
+            </div>
+          </div>
+
+          <button class="btn btn-green" type="button" id="btnCalcSave">📈 Tính tiền lãi nhận được</button>
+          <div class="result-box hidden" id="saveResult"></div>
+        </div>
       </div>
-      <div class="steps">
-        <div class="step">
-          <div class="step-num">1</div>
-          <div>
-            <h3>Chọn mẫu bạn thích</h3>
-            <p>Bấm xem thử 3 mẫu ở trên và chọn kiểu phù hợp nhất với nhu cầu của bạn.</p>
-          </div>
+
+      <div class="aff-card">
+        <div class="aff-head">
+          <h3>🛒 Sách &amp; phụ kiện giúp quản lý tài chính hiệu quả</h3>
+          <span class="aff-tag">Gợi ý trên Shopee</span>
         </div>
-        <div class="step">
-          <div class="step-num">2</div>
-          <div>
-            <h3>Nhắn Zalo gửi thông tin</h3>
-            <p>Gửi tên, ảnh, số điện thoại và các đường link bạn muốn gắn qua Zalo <strong>0388 636 166</strong>.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step-num">3</div>
-          <div>
-            <h3>Xem trước ưng ý mới thanh toán</h3>
-            <p>TGC gửi link chạy thật để bạn kiểm tra trên điện thoại, ưng ý hoàn toàn mới chuyển khoản!</p>
-          </div>
-        </div>
+        <div class="aff-grid" id="aff-lai-suat"></div>
+        <p class="aff-note">* Các liên kết gợi ý có thể mang lại khoản hoa hồng nhỏ giúp TGC duy trì công cụ miễn phí cho bà con.</p>
       </div>
     </section>
 
-    <section>
-      <div class="contact-box">
-        <h2>Cần tư vấn hoặc làm mẫu theo yêu cầu riêng?</h2>
-        <p>Nhắn tin trực tiếp cho <strong>TGC</strong> để được tư vấn mẫu đẹp và báo giá nhanh trong vài phút.</p>
-        <div class="contact-btns">
-          <a class="btn btn-zalo" href="https://zalo.me/0388636166" target="_blank" rel="noopener">
-            💬 Zalo: 0388 636 166
-          </a>
-          <a class="btn btn-outline" href="https://www.tiktok.com/@tgc11011011?_r=1&_t=ZS-9Ci5QjkGXFi" target="_blank" rel="noopener">
-            🎵 TikTok: @tgc11011011
-          </a>
+    <!-- TAB 4: TẠO MÃ QR NGÂN HÀNG (VIETQR) -->
+    <section class="panel" id="panel-vietqr">
+      <div class="card">
+        <h2 class="card-title">💳 Tạo Mã QR Chuyển Khoản Ngân Hàng (VietQR)</h2>
+        <p class="card-sub">Tạo nhanh mã QR chuẩn NAPAS để gửi khách hàng, lưu vào điện thoại hoặc in ra dán tại quầy bán hàng.</p>
+
+        <form id="qrForm">
+          <div class="form-grid two">
+            <div class="field">
+              <label for="qrBank">Chọn ngân hàng</label>
+              <select id="qrBank" required>
+                <option value="970405">Agribank</option>
+                <option value="970436">Vietcombank</option>
+                <option value="970418">BIDV</option>
+                <option value="970415">VietinBank</option>
+                <option value="970422" selected>MB Bank</option>
+                <option value="970407">Techcombank</option>
+                <option value="970416">ACB</option>
+                <option value="970432">VPBank</option>
+                <option value="970423">TPBank</option>
+                <option value="970403">Sacombank</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="qrAccount">Số tài khoản</label>
+              <input type="text" id="qrAccount" placeholder="VD: 0388636166" required inputmode="numeric" />
+            </div>
+            <div class="field">
+              <label for="qrName">Tên chủ tài khoản (không dấu)</label>
+              <input type="text" id="qrName" placeholder="VD: NGUYEN VAN A" />
+            </div>
+            <div class="field">
+              <label for="qrAmount">Số tiền (VNĐ — không bắt buộc)</label>
+              <input type="number" id="qrAmount" min="0" step="1000" placeholder="Để trống nếu khách tự nhập" inputmode="numeric" />
+            </div>
+          </div>
+          <div class="field" style="margin-top: 12px;">
+            <label for="qrMemo">Nội dung chuyển khoản (không bắt buộc)</label>
+            <input type="text" id="qrMemo" placeholder="VD: Chuyen tien mua hang" maxlength="80" />
+          </div>
+          <button class="btn btn-primary" type="submit">✨ Tạo mã QR ngay</button>
+        </form>
+
+        <div class="qr-result hidden" id="qrResult">
+          <p style="font-size:0.9rem; color:var(--muted); margin-bottom:10px;">
+            Nhấn giữ vào ảnh (trên điện thoại) hoặc bấm nút <strong>Mở / Lưu ảnh QR</strong> để tải về máy.
+          </p>
+          <img id="qrImg" alt="Mã QR chuyển khoản VietQR" />
+          <div class="qr-actions">
+            <a class="btn btn-green btn-sm" id="qrDownload" href="#" target="_blank" rel="noopener">📥 Mở / Lưu ảnh QR</a>
+            <button class="btn btn-outline btn-sm" type="button" id="qrCopyLink">🔗 Sao chép link ảnh QR</button>
+          </div>
         </div>
+      </div>
+
+      <div class="aff-card">
+        <div class="aff-head">
+          <h3>🛒 Phụ kiện quầy thu ngân &amp; trưng bày mã QR</h3>
+          <span class="aff-tag">Gợi ý trên Shopee</span>
+        </div>
+        <div class="aff-grid" id="aff-vietqr"></div>
+        <p class="aff-note">* Các liên kết gợi ý có thể mang lại khoản hoa hồng nhỏ giúp TGC duy trì công cụ miễn phí cho bà con.</p>
       </div>
     </section>
 
     <footer>
-      © 2027 <strong>TGC</strong> · Thiết kế Bio Link · Thiệp Cưới Online · Danh Thiếp Điện Tử
+      © 2027 <strong>TGC Tiện Ích</strong> · Công cụ miễn phí phục vụ đời sống hằng ngày<br />
+      Theo dõi mẹo hay trên <a href="https://www.tiktok.com/@tgc11011011?_r=1&_t=ZS-9Ci5QjkGXFi" target="_blank" rel="noopener">TikTok @tgc11011011</a> · Góp ý tính năng mới qua <a href="https://zalo.me/0388636166" target="_blank" rel="noopener">Zalo 0388 636 166</a>
     </footer>
   </main>
 
-  <a class="fab-zalo" href="https://zalo.me/0388636166" target="_blank" rel="noopener" aria-label="Nhắn Zalo TGC">
-    💬 Zalo 0388 636 166
-  </a>
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // =========================================================================
+    // CẤU HÌNH LINK SHOPEE AFFILIATE (THAY BẰNG LINK s.shopee.vn/... CỦA BẠN)
+    // =========================================================================
+    const AFFILIATE_ITEMS = {
+      "tien-dien": [
+        {
+          icon: "🔌",
+          name: "Ổ cắm đo công suất & số điện tiêu thụ",
+          desc: "Biết chính xác điều hòa, tủ lạnh, bình nóng lạnh ngốn bao nhiêu tiền/tháng.",
+          url: "https://shopee.vn/search?keyword=%E1%BB%95%20c%E1%BA%AFm%20%C4%91o%20c%C3%B4ng%20su%E1%BA%A5t%20%C4%91i%E1%BB%87n"
+        },
+        {
+          icon: "💡",
+          name: "Bóng đèn LED tiết kiệm điện Rạng Đông",
+          desc: "Sáng dịu mắt, bền bỉ, giảm tiền điện chiếu sáng cho cả nhà.",
+          url: "https://shopee.vn/search?keyword=b%C3%B3ng%20%C4%91%C3%A8n%20led%20r%E1%BA%A1ng%20%C4%91%C3%B4ng%20ti%E1%BA%BFt%20ki%E1%BB%87m%20%C4%91i%E1%BB%87n"
+        },
+        {
+          icon: "⏱️",
+          name: "Ổ cắm hẹn giờ tự ngắt điện thông minh",
+          desc: "Tự tắt sạc điện thoại, đèn bảng hiệu, bình nước nóng cực an toàn.",
+          url: "https://shopee.vn/search?keyword=%E1%BB%95%20c%E1%BA%AFm%20h%E1%BA%B9n%20gi%E1%BB%9D%20t%E1%BB%B1%20ng%E1%BA%AFt"
+        }
+      ],
+      "thu-chi": [
+        {
+          icon: "🧮",
+          name: "Máy tính cầm tay Casio cho tiệm tạp hóa",
+          desc: "Phím to bấm êm, màn hình rõ nét, tính tiền nhanh không nhầm lẫn.",
+          url: "https://shopee.vn/search?keyword=m%C3%A1y%20t%C3%ADnh%20c%E1%BA%A7m%20tay%20casio%20ph%C3%ADm%20to"
+        },
+        {
+          icon: "📓",
+          name: "Sổ tay quản lý chi tiêu gia đình",
+          desc: "Chia sẵn mục thu chi theo tuần/tháng để dễ đối chiếu cuối tháng.",
+          url: "https://shopee.vn/search?keyword=s%E1%BB%95%20tay%20qu%E1%BA%A3n%20l%C3%BD%20chi%20ti%C3%AAu%20gia%20%C4%91%C3%ACnh"
+        },
+        {
+          icon: "🗄️",
+          name: "Hộp / két mini đựng tiền bán hàng",
+          desc: "Phân ngăn tiền lẻ gọn gàng, có khóa an toàn cho quầy nhỏ.",
+          url: "https://shopee.vn/search?keyword=h%E1%BB%99p%20%C4%91%E1%BB%B1ng%20ti%E1%BB%81n%20b%C3%A1n%20h%C3%A0ng%20c%C3%B3%20kh%C3%B3a"
+        }
+      ],
+      "lai-suat": [
+        {
+          icon: "📘",
+          name: "Sách Quản lý tài chính cá nhân dễ hiểu",
+          desc: "Kiến thức tiết kiệm, chi tiêu và tránh bẫy lãi suất cho người mới.",
+          url: "https://shopee.vn/search?keyword=s%C3%A1ch%20qu%E1%BA%A3n%20l%C3%BD%20t%C3%A0i%20ch%C3%ADnh%20c%C3%A1%20nh%C3%A2n"
+        },
+        {
+          icon: "🐷",
+          name: "Heo đất / Hộp tiết kiệm thông minh",
+          desc: "Có bảng đánh dấu mục tiêu giúp rèn thói quen bỏ ống mỗi ngày.",
+          url: "https://shopee.vn/search?keyword=h%E1%BB%99p%20ti%E1%BA%BFt%20ki%E1%BB%87m%20ti%E1%BB%81n%20m%E1%BB%A5c%20ti%C3%AAu"
+        },
+        {
+          icon: "🗂️",
+          name: "Túi đựng hồ sơ giấy tờ gia đình",
+          desc: "Cất giữ hợp đồng vay, sổ tiết kiệm, giấy tờ xe gọn gàng chống ẩm.",
+          url: "https://shopee.vn/search?keyword=t%C3%BAi%20%C4%91%E1%BB%B1ng%20h%E1%BB%93%20s%C6%A1%20gi%E1%BA%A5y%20t%E1%BB%9D%20ch%E1%BB%91ng%20n%C6%B0%E1%BB%9Bc"
+        }
+      ],
+      "vietqr": [
+        {
+          icon: "🖼️",
+          name: "Bảng mica để bàn kẹp mã QR ngân hàng",
+          desc: "Đứng vững trên quầy, chống ướt, khách quét thanh toán siêu nhanh.",
+          url: "https://shopee.vn/search?keyword=b%E1%BA%A3ng%20mica%20%C4%91%E1%BB%83%20b%C3%A0n%20m%C3%A3%20qr"
+        },
+        {
+          icon: "🖨️",
+          name: "Máy in đơn / nhãn mini không dùng mực",
+          desc: "Kết nối điện thoại Bluetooth, in hóa đơn nhỏ hoặc tem giá tiện lợi.",
+          url: "https://shopee.vn/search?keyword=m%C3%A1y%20in%20nh%C3%A3n%20mini%20bluetooth%20kh%C3%B4ng%20d%C3%B9ng%20m%E1%BB%B1c"
+        },
+        {
+          icon: "📱",
+          name: "Giá đỡ điện thoại để bàn chắc chắn",
+          desc: "Kê máy theo dõi tin nhắn chuyển khoản & quay video bán hàng.",
+          url: "https://shopee.vn/search?keyword=gi%C3%A1%20%C4%91%E1%BB%A1%20%C4%91i%E1%BB%87n%20tho%E1%BA%A1i%20%C4%91%E1%BB%83%20b%C3%A0n"
+        }
+      ]
+    };
+
+    // =========================================================================
+    // HÀM DÙNG CHUNG
+    // =========================================================================
+    const fmt = (n) => Math.round(n).toLocaleString("vi-VN") + " đ";
+    const fmtNum = (n) => Number(n).toLocaleString("vi-VN");
+    const toastEl = document.getElementById("toast");
+    let toastTimer = null;
+
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2300);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    // Render Affiliate Cards
+    function renderAffiliate() {
+      Object.keys(AFFILIATE_ITEMS).forEach((key) => {
+        const container = document.getElementById("aff-" + key);
+        if (!container) return;
+        container.innerHTML = AFFILIATE_ITEMS[key].map((item) => `
+          <a class="aff-item" href="${escapeHtml(item.url)}" target="_blank" rel="noopener sponsored">
+            <div class="aff-ico">${item.icon}</div>
+            <div class="aff-name">${escapeHtml(item.name)}</div>
+            <div class="aff-desc">${escapeHtml(item.desc)}</div>
+            <span class="aff-cta">Xem giá trên Shopee →</span>
+          </a>
+        `).join("");
+      });
+    }
+
+    // =========================================================================
+    // CHUYỂN TAB + HỖ TRỢ HASH URL
+    // =========================================================================
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const panels = document.querySelectorAll(".panel");
+    const VALID_TABS = ["tien-dien", "thu-chi", "lai-suat", "vietqr"];
+
+    function switchTab(tabId, updateHash = true) {
+      if (!VALID_TABS.includes(tabId)) tabId = "tien-dien";
+      tabBtns.forEach((b) => b.classList.toggle("active", b.dataset.tab === tabId));
+      panels.forEach((p) => p.classList.toggle("active", p.id === "panel-" + tabId));
+      if (updateHash && location.hash !== "#" + tabId) {
+        history.replaceState(null, "", "#" + tabId);
+      }
+    }
+
+    tabBtns.forEach((btn) => {
+      btn.addEventListener("click", () => switchTab(btn.dataset.tab));
+    });
+
+    window.addEventListener("hashchange", () => {
+      switchTab(location.hash.replace("#", ""), false);
+    });
+
+    // =========================================================================
+    // CÔNG CỤ 1: TÍNH TIỀN ĐIỆN 5 BẬC EVN (QĐ 2892/QĐ-BCT)
+    // =========================================================================
+    const EVN_TIERS = [
+      { name: "Bậc 1", range: "0 – 100", limit: 100, price: 1901 },
+      { name: "Bậc 2", range: "101 – 200", limit: 100, price: 2289 },
+      { name: "Bậc 3", range: "201 – 400", limit: 200, price: 2894 },
+      { name: "Bậc 4", range: "401 – 700", limit: 300, price: 3456 },
+      { name: "Bậc 5", range: "Từ 701+", limit: Infinity, price: 3844 }
+    ];
+
+    let elecMode = "kwh";
+    const elecModeKwh = document.getElementById("elecModeKwh");
+    const elecModeMeter = document.getElementById("elecModeMeter");
+    const elecKwhWrap = document.getElementById("elecKwhWrap");
+    const elecMeterWrap = document.getElementById("elecMeterWrap");
+
+    elecModeKwh.addEventListener("click", () => {
+      elecMode = "kwh";
+      elecModeKwh.classList.add("active");
+      elecModeMeter.classList.remove("active");
+      elecKwhWrap.classList.remove("hidden");
+      elecMeterWrap.classList.add("hidden");
+    });
+
+    elecModeMeter.addEventListener("click", () => {
+      elecMode = "meter";
+      elecModeMeter.classList.add("active");
+      elecModeKwh.classList.remove("active");
+      elecMeterWrap.classList.remove("hidden");
+      elecKwhWrap.classList.add("hidden");
+    });
+
+    function calculateElectricity() {
+      let kwh = 0;
+      if (elecMode === "kwh") {
+        kwh = parseFloat(document.getElementById("elecKwh").value) || 0;
+      } else {
+        const oldVal = parseFloat(document.getElementById("elecOld").value);
+        const newVal = parseFloat(document.getElementById("elecNew").value);
+        if (isNaN(oldVal) || isNaN(newVal)) {
+          showToast("Vui lòng nhập đủ chỉ số cũ và chỉ số mới");
+          return;
+        }
+        if (newVal < oldVal) {
+          showToast("Chỉ số mới phải lớn hơn hoặc bằng chỉ số cũ");
+          return;
+        }
+        kwh = newVal - oldVal;
+      }
+
+      if (kwh < 0) kwh = 0;
+      const vatPct = parseFloat(document.getElementById("elecVat").value) || 8;
+      const households = Math.max(1, parseInt(document.getElementById("elecHouseholds").value, 10) || 1);
+      const rentPrice = parseFloat(document.getElementById("elecRentPrice").value) || 0;
+
+      let remaining = kwh;
+      let subTotal = 0;
+      const rows = [];
+
+      EVN_TIERS.forEach((tier) => {
+        const cap = tier.limit === Infinity ? Infinity : tier.limit * households;
+        const used = Math.max(0, Math.min(remaining, cap));
+        const cost = used * tier.price;
+        remaining -= used;
+        subTotal += cost;
+        if (used > 0 || tier.name === "Bậc 1") {
+          rows.push({
+            name: tier.name,
+            range: households > 1 && tier.limit !== Infinity
+              ? `Định mức ${fmtNum(cap)} kWh`
+              : `${tier.range} kWh`,
+            price: tier.price,
+            used,
+            cost
+          });
+        }
+      });
+
+      const vat = subTotal * (vatPct / 100);
+      const total = subTotal + vat;
+      const avgPrice = kwh > 0 ? total / kwh : 0;
+
+      let rentHtml = "";
+      if (rentPrice > 0 && kwh > 0) {
+        const rentTotal = kwh * rentPrice;
+        const diff = rentTotal - total;
+        if (diff > 0) {
+          rentHtml = `
+            <div class="alert alert-amber">
+              🏠 <strong>So sánh điện phòng trọ (${fmtNum(rentPrice)} đ/kWh):</strong><br/>
+              Tiền điện chủ trọ thu: <strong>${fmt(rentTotal)}</strong> — cao hơn giá nhà nước khoảng <strong>${fmt(diff)}</strong> (+${Math.round((diff / total) * 100)}%).
+            </div>`;
+        } else {
+          rentHtml = `
+            <div class="alert alert-green">
+              🏠 <strong>So sánh điện phòng trọ (${fmtNum(rentPrice)} đ/kWh):</strong><br/>
+              Tiền điện chủ trọ thu: <strong>${fmt(rentTotal)}</strong> — thấp hơn giá nhà nước khoảng <strong>${fmt(Math.abs(diff))}</strong>.
+            </div>`;
+        }
+      }
+
+      const resEl = document.getElementById("elecResult");
+      resEl.classList.remove("hidden");
+      resEl.innerHTML = `
+        <div class="result-total-label">Tổng tiền điện phải trả (đã gồm VAT ${vatPct}%)</div>
+        <div class="result-total">${fmt(total)}</div>
+        <div class="stat-grid three">
+          <div class="stat">
+            <div class="label">Số điện tiêu thụ</div>
+            <div class="val">${fmtNum(kwh)} kWh</div>
+          </div>
+          <div class="stat">
+            <div class="label">Tiền trước thuế</div>
+            <div class="val">${fmt(subTotal)}</div>
+          </div>
+          <div class="stat">
+            <div class="label">Trung bình / kWh</div>
+            <div class="val">${fmt(avgPrice)}</div>
+          </div>
+        </div>
+        ${rentHtml}
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Bậc thang</th>
+                <th>Số kWh</th>
+                <th>Đơn giá</th>
+                <th>Thành tiền</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map((r) => `
+                <tr>
+                  <td><strong>${r.name}</strong><br/><span style="font-size:0.76rem;color:#64748b;">${r.range}</span></td>
+                  <td>${fmtNum(r.used)}</td>
+                  <td>${fmtNum(r.price)} đ</td>
+                  <td><strong>${fmt(r.cost)}</strong></td>
+                </tr>
+              `).join("")}
+              <tr>
+                <td colspan="3"><strong>Thuế VAT (${vatPct}%)</strong></td>
+                <td><strong>${fmt(vat)}</strong></td>
+              </tr>
+              <tr style="background:#f0f9ff;">
+                <td colspan="3"><strong>TỔNG THANH TOÁN</strong></td>
+                <td style="color:#0369a1;"><strong>${fmt(total)}</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    document.getElementById("btnCalcElec").addEventListener("click", calculateElectricity);
+
+    // =========================================================================
+    // CÔNG CỤ 2: SỔ THU CHI & GHI NỢ (LOCALSTORAGE)
+    // =========================================================================
+    const LEDGER_KEY = "tgc_tien_ich_ledger_v1";
+    let ledger = [];
+    let currentFilter = "all";
+
+    function loadLedger() {
+      try {
+        const raw = localStorage.getItem(LEDGER_KEY);
+        ledger = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(ledger)) ledger = [];
+      } catch (e) {
+        ledger = [];
+      }
+    }
+
+    function saveLedger() {
+      localStorage.setItem(LEDGER_KEY, JSON.stringify(ledger));
+    }
+
+    function formatDate(ts) {
+      const d = new Date(ts);
+      const pad = (n) => String(n).padStart(2, "0");
+      return `${pad(d.getDate())}/${pad(d.getMonth() + 1)} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    }
+
+    function renderLedger() {
+      let sumThu = 0, sumChi = 0, sumNo = 0;
+      ledger.forEach((item) => {
+        if (item.type === "thu") sumThu += item.amount;
+        else if (item.type === "chi") sumChi += item.amount;
+        else if (item.type === "no" && !item.paid) sumNo += item.amount;
+      });
+
+      document.getElementById("sumThu").textContent = fmt(sumThu);
+      document.getElementById("sumChi").textContent = fmt(sumChi);
+      document.getElementById("sumDu").textContent = fmt(sumThu - sumChi);
+      document.getElementById("sumNo").textContent = fmt(sumNo);
+
+      const filtered = ledger.filter((item) => {
+        if (currentFilter === "thuchi") return item.type === "thu" || item.type === "chi";
+        if (currentFilter === "no") return item.type === "no";
+        return true;
+      });
+
+      const listEl = document.getElementById("ledgerList");
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">Chưa có ghi chép nào ở mục này. Hãy thêm khoản đầu tiên ở phía trên nhé!</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((item) => {
+        const badge = item.type === "thu"
+          ? `<span class="badge badge-thu">THU</span>`
+          : item.type === "chi"
+            ? `<span class="badge badge-chi">CHI</span>`
+            : item.paid
+              ? `<span class="badge badge-done">ĐÃ THU NỢ</span>`
+              : `<span class="badge badge-no">ĐANG NỢ</span>`;
+        const sign = item.type === "thu" ? "+" : item.type === "chi" ? "−" : "";
+        const amtCls = item.type === "thu" ? "amt-thu" : item.type === "chi" ? "amt-chi" : "amt-no";
+        const markBtn = item.type === "no" && !item.paid
+          ? `<button type="button" class="icon-btn ok" data-action="pay" data-id="${item.id}">✓ Đã thu</button>`
+          : "";
+        return `
+          <div class="ledger-item ${item.paid ? "paid" : ""}">
+            <div class="ledger-info">
+              <div class="ledger-title">${badge}${escapeHtml(item.name)}</div>
+              <div class="ledger-meta">${formatDate(item.ts)}</div>
+            </div>
+            <div class="ledger-right">
+              <span class="ledger-amount ${amtCls}">${sign}${fmt(item.amount)}</span>
+              ${markBtn}
+              <button type="button" class="icon-btn del" data-action="del" data-id="${item.id}" aria-label="Xóa">✕</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    document.getElementById("ledgerForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const type = document.getElementById("lgType").value;
+      const name = document.getElementById("lgName").value.trim();
+      const amount = parseFloat(document.getElementById("lgAmount").value) || 0;
+      if (!name || amount <= 0) {
+        showToast("Vui lòng nhập tên và số tiền hợp lệ");
+        return;
+      }
+      ledger.unshift({
+        id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+        type,
+        name,
+        amount,
+        paid: false,
+        ts: Date.now()
+      });
+      saveLedger();
+      renderLedger();
+      document.getElementById("lgName").value = "";
+      document.getElementById("lgAmount").value = "";
+      showToast("Đã lưu vào sổ trên điện thoại!");
+    });
+
+    document.getElementById("ledgerList").addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-action]");
+      if (!btn) return;
+      const id = btn.dataset.id;
+      const action = btn.dataset.action;
+      if (action === "del") {
+        ledger = ledger.filter((x) => x.id !== id);
+        saveLedger();
+        renderLedger();
+        showToast("Đã xóa ghi chép");
+      } else if (action === "pay") {
+        const target = ledger.find((x) => x.id === id);
+        if (target && !target.paid) {
+          target.paid = true;
+          ledger.unshift({
+            id: Date.now().toString(36) + "t",
+            type: "thu",
+            name: "Thu nợ: " + target.name,
+            amount: target.amount,
+            paid: false,
+            ts: Date.now()
+          });
+          saveLedger();
+          renderLedger();
+          showToast("Đã đánh dấu đã thu nợ & cộng vào Tổng Thu!");
+        }
+      }
+    });
+
+    document.querySelectorAll(".chip[data-filter]").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll(".chip[data-filter]").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        currentFilter = chip.dataset.filter;
+        renderLedger();
+      });
+    });
+
+    document.getElementById("btnCopyLedger").addEventListener("click", async () => {
+      let sumThu = 0, sumChi = 0, sumNo = 0;
+      const debtLines = [];
+      ledger.forEach((item) => {
+        if (item.type === "thu") sumThu += item.amount;
+        else if (item.type === "chi") sumChi += item.amount;
+        else if (item.type === "no" && !item.paid) {
+          sumNo += item.amount;
+          debtLines.push(`- ${item.name}: ${fmt(item.amount)}`);
+        }
+      });
+      const text = [
+        "📒 TÓM TẮT SỔ THU CHI (TGC Tiện Ích)",
+        `• Tổng Thu: ${fmt(sumThu)}`,
+        `• Tổng Chi: ${fmt(sumChi)}`,
+        `• Còn Dư: ${fmt(sumThu - sumChi)}`,
+        `• Đang cho nợ: ${fmt(sumNo)}`,
+        debtLines.length ? "\nDanh sách đang nợ:\n" + debtLines.join("\n") : ""
+      ].filter(Boolean).join("\n");
+
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast("Đã sao chép! Bạn dán gửi Zalo được luôn");
+      } catch (e) {
+        showToast("Trình duyệt không hỗ trợ sao chép tự động");
+      }
+    });
+
+    document.getElementById("btnClearLedger").addEventListener("click", () => {
+      if (ledger.length === 0) return;
+      if (confirm("Bạn có chắc muốn xóa toàn bộ ghi chép trong sổ không?")) {
+        ledger = [];
+        saveLedger();
+        renderLedger();
+        showToast("Đã xóa toàn bộ sổ");
+      }
+    });
+
+    // =========================================================================
+    // CÔNG CỤ 3: TÍNH VAY TRẢ GÓP & TIẾT KIỆM
+    // =========================================================================
+    const loanModeBorrow = document.getElementById("loanModeBorrow");
+    const loanModeSave = document.getElementById("loanModeSave");
+    const loanBorrowForm = document.getElementById("loanBorrowForm");
+    const loanSaveForm = document.getElementById("loanSaveForm");
+
+    loanModeBorrow.addEventListener("click", () => {
+      loanModeBorrow.classList.add("active");
+      loanModeSave.classList.remove("active");
+      loanBorrowForm.classList.remove("hidden");
+      loanSaveForm.classList.add("hidden");
+    });
+
+    loanModeSave.addEventListener("click", () => {
+      loanModeSave.classList.add("active");
+      loanModeBorrow.classList.remove("active");
+      loanSaveForm.classList.remove("hidden");
+      loanBorrowForm.classList.add("hidden");
+    });
+
+    document.getElementById("btnCalcLoan").addEventListener("click", () => {
+      const P = parseFloat(document.getElementById("loanPrincipal").value) || 0;
+      const n = Math.max(1, parseInt(document.getElementById("loanMonths").value, 10) || 1);
+      const rawRate = parseFloat(document.getElementById("loanRate").value) || 0;
+      const unit = document.getElementById("loanRateUnit").value;
+      const method = document.getElementById("loanMethod").value;
+
+      if (P <= 0) {
+        showToast("Vui lòng nhập số tiền vay hợp lệ");
+        return;
+      }
+
+      const rMonth = unit === "year" ? (rawRate / 100) / 12 : rawRate / 100;
+      const rYearPct = rMonth * 12 * 100;
+
+      let firstPay = 0, lastPay = 0, totalInterest = 0, totalPay = 0, noteHtml = "";
+
+      if (method === "reducing") {
+        // Dư nợ giảm dần (gốc chia đều)
+        const principalPerMonth = P / n;
+        firstPay = principalPerMonth + P * rMonth;
+        lastPay = principalPerMonth + principalPerMonth * rMonth;
+        totalInterest = P * rMonth * ((n + 1) / 2);
+        totalPay = P + totalInterest;
+        noteHtml = `
+          <div class="alert alert-blue">
+            💡 Với <strong>dư nợ giảm dần</strong>, tiền lãi giảm dần mỗi tháng. Tháng đầu đóng cao nhất (<strong>${fmt(firstPay)}</strong>), tháng cuối chỉ còn khoảng <strong>${fmt(lastPay)}</strong>.
+          </div>`;
+      } else {
+        // Lãi phẳng trên gốc ban đầu
+        const principalPerMonth = P / n;
+        const interestPerMonth = P * rMonth;
+        firstPay = principalPerMonth + interestPerMonth;
+        lastPay = firstPay;
+        totalInterest = interestPerMonth * n;
+        totalPay = P + totalInterest;
+        const approxEffectiveYear = (totalInterest / (P * ((n + 1) / 2))) * 12 * 100;
+        noteHtml = `
+          <div class="alert alert-amber">
+            ⚠️ <strong>Lưu ý quan trọng:</strong> Lãi phẳng nghe có vẻ thấp (${(rMonth * 100).toFixed(2)}%/tháng ≈ ${rYearPct.toFixed(1)}%/năm) nhưng do luôn tính trên <strong>gốc ban đầu</strong>, nên mức lãi thực tế tương đương khoảng <strong>${approxEffectiveYear.toFixed(1)}%/năm</strong> theo kiểu ngân hàng!
+          </div>`;
+      }
+
+      const el = document.getElementById("loanResult");
+      el.classList.remove("hidden");
+      el.innerHTML = `
+        <div class="result-total-label">${method === "reducing" ? "Số tiền đóng tháng đầu tiên" : "Số tiền đóng đều mỗi tháng"}</div>
+        <div class="result-total">${fmt(firstPay)}</div>
+        <div class="stat-grid three">
+          <div class="stat">
+            <div class="label">Tiền gốc vay</div>
+            <div class="val">${fmt(P)}</div>
+          </div>
+          <div class="stat red">
+            <div class="label">Tổng tiền lãi</div>
+            <div class="val">${fmt(totalInterest)}</div>
+          </div>
+          <div class="stat blue">
+            <div class="label">Tổng gốc + lãi</div>
+            <div class="val">${fmt(totalPay)}</div>
+          </div>
+        </div>
+        ${noteHtml}
+      `;
+    });
+
+    document.getElementById("btnCalcSave").addEventListener("click", () => {
+      const P = parseFloat(document.getElementById("saveAmount").value) || 0;
+      const rateYear = parseFloat(document.getElementById("saveRate").value) || 0;
+      const months = Math.max(1, parseInt(document.getElementById("saveMonths").value, 10) || 1);
+
+      if (P <= 0) {
+        showToast("Vui lòng nhập số tiền gửi hợp lệ");
+        return;
+      }
+
+      const interest = P * (rateYear / 100) * (months / 12);
+      const total = P + interest;
+      const perMonth = interest / months;
+
+      const el = document.getElementById("saveResult");
+      el.classList.remove("hidden");
+      el.innerHTML = `
+        <div class="result-total-label">Tổng tiền nhận được khi đáo hạn (${months} tháng)</div>
+        <div class="result-total">${fmt(total)}</div>
+        <div class="stat-grid three">
+          <div class="stat">
+            <div class="label">Tiền gốc ban đầu</div>
+            <div class="val">${fmt(P)}</div>
+          </div>
+          <div class="stat green">
+            <div class="label">Tổng tiền lãi</div>
+            <div class="val">+${fmt(interest)}</div>
+          </div>
+          <div class="stat blue">
+            <div class="label">Bình quân / tháng</div>
+            <div class="val">${fmt(perMonth)}</div>
+          </div>
+        </div>
+        <div class="alert alert-green">
+          ✅ Tính theo công thức lãi đơn phổ thông tại ngân hàng Việt Nam (chưa tính lãi nhập gốc khi tự động tái tục).
+        </div>
+      `;
+    });
+
+    // =========================================================================
+    // CÔNG CỤ 4: TẠO MÃ QR NGÂN HÀNG (VIETQR)
+    // =========================================================================
+    let currentQrUrl = "";
+
+    document.getElementById("qrForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const bin = document.getElementById("qrBank").value;
+      const account = document.getElementById("qrAccount").value.replace(/\s+/g, "");
+      const name = document.getElementById("qrName").value.trim().toUpperCase();
+      const amount = parseFloat(document.getElementById("qrAmount").value) || 0;
+      const memo = document.getElementById("qrMemo").value.trim();
+
+      if (!account) {
+        showToast("Vui lòng nhập số tài khoản");
+        return;
+      }
+
+      const params = new URLSearchParams();
+      if (amount > 0) params.set("amount", String(Math.round(amount)));
+      if (memo) params.set("addInfo", memo);
+      if (name) params.set("accountName", name);
+
+      const query = params.toString();
+      currentQrUrl = `https://img.vietqr.io/image/${encodeURIComponent(bin)}-${encodeURIComponent(account)}-compact2.png${query ? "?" + query : ""}`;
+
+      const img = document.getElementById("qrImg");
+      img.src = currentQrUrl;
+      document.getElementById("qrDownload").href = currentQrUrl;
+      document.getElementById("qrResult").classList.remove("hidden");
+      showToast("Đã tạo mã QR thành công!");
+    });
+
+    document.getElementById("qrCopyLink").addEventListener("click", async () => {
+      if (!currentQrUrl) return;
+      try {
+        await navigator.clipboard.writeText(currentQrUrl);
+        showToast("Đã sao chép link ảnh QR!");
+      } catch (e) {
+        showToast("Không sao chép được link ảnh");
+      }
+    });
+
+    // =========================================================================
+    // KHỞI CHẠY BAN ĐẦU
+    // =========================================================================
+    renderAffiliate();
+    loadLedger();
+    renderLedger();
+    calculateElectricity();
+    if (location.hash) {
+      switchTab(location.hash.replace("#", ""), false);
+    }
+  </script>
 </body>
 </html>
