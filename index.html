@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TGC-WIN | Trang web cá nhân</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --bg-soft: #1e293b;
+      --card: rgba(30, 41, 59, 0.78);
+      --border: rgba(148, 163, 184, 0.22);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --shadow: 0 20px 50px rgba(2, 6, 23, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(56, 189, 248, 0.18), transparent 36%),
+        radial-gradient(circle at bottom right, rgba(129, 140, 248, 0.2), transparent 36%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.65;
+      padding: 32px 18px 48px;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+    }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 48px 36px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
+      margin-bottom: 28px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #7dd3fc;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .avatar {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      margin: 0 auto 20px;
+      display: grid;
+      place-items: center;
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 12px 30px rgba(56, 189, 248, 0.32);
+    }
+
+    h1 {
+      font-size: clamp(2rem, 4.8vw, 3rem);
+      line-height: 1.2;
+      margin-bottom: 14px;
+      background: linear-gradient(90deg, #ffffff, #bae6fd, #c7d2fe);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      max-width: 620px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #0b1120;
+      box-shadow: 0 10px 24px rgba(56, 189, 248, 0.28);
+    }
+
+    .btn-secondary {
+      background: rgba(15, 23, 42, 0.6);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(125, 211, 252, 0.6);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 1.35rem;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.25);
+    }
+
+    .card h2 {
+      font-size: 1.2rem;
+      color: #fff;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.97rem;
+      flex: 1;
+    }
+
+    .card a {
+      color: #7dd3fc;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 6px;
+      display: inline-block;
+    }
+
+    .card a:hover {
+      text-decoration: underline;
+    }
+
+    .about {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      margin-bottom: 24px;
+    }
+
+    .about h2 {
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+    }
+
+    .about p {
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding: 36px 22px;
+      }
+
+      .card, .about {
+        padding: 22px;
+      }
+
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <section class="hero">
+      <div class="badge">✨ Chào mừng đến với trang web đầu tiên</div>
+      <div class="avatar">TW</div>
+      <h1>Xin chào, mình là TGC-WIN</h1>
+      <p class="subtitle">
+        Đây là trang web cá nhân miễn phí được tạo trên GitHub Pages — nơi giới thiệu bản thân
+        và lưu giữ hành trình học tập, khám phá công nghệ mỗi ngày.
+      </p>
+      <div class="cta-group">
+        <a class="btn btn-primary" href="https://github.com/TGC-WIN" target="_blank" rel="noopener">
+          Xem hồ sơ GitHub
+        </a>
+        <a class="btn btn-secondary" href="https://github.com/TGC-WIN/tai-lieu-hoc-tap" target="_blank" rel="noopener">
+          Mở kho tài liệu học tập
+        </a>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <div class="icon">👤</div>
+        <h2>Trang hồ sơ cá nhân</h2>
+        <p>
+          Xem phần giới thiệu tổng quan, mục tiêu học tập và các kho lưu trữ công khai trên GitHub của mình.
+        </p>
+        <a href="https://github.com/TGC-WIN" target="_blank" rel="noopener">Đi tới github.com/TGC-WIN →</a>
+      </article>
+
+      <article class="card">
+        <div class="icon">📚</div>
+        <h2>Tài liệu học tập</h2>
+        <p>
+          Nơi tổng hợp ghi chú, tài liệu tham khảo và những bài tập nhỏ trong quá trình tìm hiểu GitHub.
+        </p>
+        <a href="https://github.com/TGC-WIN/tai-lieu-hoc-tap" target="_blank" rel="noopener">Xem kho tài liệu →</a>
+      </article>
+
+      <article class="card">
+        <div class="icon">🚀</div>
+        <h2>Dễ dàng tùy chỉnh</h2>
+        <p>
+          Bạn có thể cập nhật tên hiển thị, sở thích, hình ảnh hoặc thêm liên kết mạng xã hội bất cứ lúc nào.
+        </p>
+        <a href="https://github.com/TGC-WIN/TGC-WIN.github.io" target="_blank" rel="noopener">Quản lý trang web →</a>
+      </article>
+    </section>
+
+    <section class="about">
+      <h2>Về trang này</h2>
+      <p>
+        Trang web được thiết kế gọn gàng, hiển thị đẹp trên cả máy tính lẫn điện thoại và hoạt động hoàn toàn miễn phí
+        nhờ GitHub Pages. Nội dung hiện tại là bản mẫu thân thiện — chỉ cần thêm thông tin cá nhân của bạn là có ngay
+        một góc nhỏ mang dấu ấn riêng trên Internet!
+      </p>
+    </section>
+
+    <footer>
+      © 2027 TGC-WIN · Được lưu trữ miễn phí trên GitHub Pages
+    </footer>
+  </main>
+</body>
+</html>
